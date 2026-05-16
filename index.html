@@ -1,1764 +1,2455 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Masjid-e-Taj & Hira Islamic Centre, Gadag, Karnataka — a Jamaat-e-Islami Hind affiliated centre for worship, learning, and community service." />
-<meta name="theme-color" content="#0B3D2E" />
 <title>Masjid-e-Taj & Hira Islamic Centre — Gadag</title>
+<meta name="description" content="Masjid-e-Taj and Hira Islamic Centre, Gadag, Karnataka. A place of prayer, learning, and service. Affiliated with Jamaat-e-Islami Hind." />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Kannada:wght@400;500;600&display=swap" rel="stylesheet" />
+<!--
+╔══════════════════════════════════════════════════════════════════╗
+║  CUSTOMIZATION GUIDE — what to update for your masjid            ║
+║                                                                  ║
+║  Use Cmd+F (Mac) or Ctrl+F (Windows) to search for these markers:║
+║                                                                  ║
+║  1. MANUAL_JAMAAT_TIMES → your masjid's congregation times       ║
+║  2. PHONE_NUMBER        → WhatsApp / phone number                ║
+║  3. EMAIL_ADDRESS       → contact email                          ║
+║  4. STREET_ADDRESS      → exact address                          ║
+║  5. GOOGLE_MAPS_EMBED   → map iframe pointing to your masjid     ║
+║  6. EVENTS_DATA         → upcoming events list                   ║
+║  7. LOCATION_COORDS     → coordinates for prayer calculation     ║
+║                                                                  ║
+║  Prayer times use Hanafi school (school=1) — correct for JIH    ║
+║  affiliated masjids in India.                                    ║
+╚══════════════════════════════════════════════════════════════════╝
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-  :root {
-    --emerald-deep: #0B3D2E;
-    --emerald: #1A5D44;
-    --emerald-light: #2C7A5A;
-    --gold: #B8924A;
-    --gold-light: #D4B068;
-    --gold-pale: #E8D5A8;
-    --parchment: #F8F3E8;
-    --parchment-warm: #F2EAD7;
-    --midnight: #0A1F18;
-    --ink: #1A2F26;
-    --ink-muted: #5C6B62;
-    --line: rgba(184, 146, 74, 0.2);
+/* ═══════════════════════════════════════════════════
+   DESIGN TOKENS
+   ═══════════════════════════════════════════════════ */
+:root {
+  --emerald-deep: #0B3D2E;
+  --emerald-rich: #134E37;
+  --emerald-mid:  #1E6649;
+  --emerald-soft: #2D7D5B;
+  --brass:        #B8924A;
+  --brass-bright: #C9A24F;
+  --brass-deep:   #8E6E36;
+  --parchment:    #F5EFE0;
+  --parchment-warm: #EFE6D2;
+  --parchment-deep: #E8DDC4;
+  --ink:          #1F1A12;
+  --ink-soft:     #3A332A;
+  --ink-muted:    #6B6052;
+  --line:         rgba(31, 26, 18, 0.12);
+  --line-strong:  rgba(31, 26, 18, 0.22);
 
-    --serif-display: 'Cormorant Garamond', Georgia, serif;
-    --serif-body: 'Lora', Georgia, serif;
-    --arabic: 'Amiri', serif;
-    --urdu: 'Noto Nastaliq Urdu', serif;
-    --kannada: 'Noto Sans Kannada', sans-serif;
-  }
+  --font-display: 'Cormorant Garamond', 'Georgia', serif;
+  --font-body:    'Lora', 'Georgia', serif;
+  --font-arabic:  'Amiri', serif;
+  --font-urdu:    'Noto Nastaliq Urdu', 'Amiri', serif;
+  --font-kannada: 'Noto Serif Kannada', 'Lora', serif;
+}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+/* ═══════════════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════════════ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-  body {
-    font-family: var(--serif-body);
-    background: var(--parchment);
-    color: var(--ink);
-    line-height: 1.65;
-    font-size: 17px;
-    overflow-x: hidden;
-  }
+html { scroll-behavior: smooth; }
 
-  /* Selection */
-  ::selection { background: var(--gold); color: var(--parchment); }
+body {
+  font-family: var(--font-body);
+  background: var(--parchment);
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 17px;
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
 
-  /* Background pattern overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%23B8924A' stroke-width='0.4' opacity='0.08'><path d='M40 0 L80 40 L40 80 L0 40 Z'/><path d='M40 10 L70 40 L40 70 L10 40 Z'/><circle cx='40' cy='40' r='8'/></g></svg>");
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.5;
-  }
+/* Parchment grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    radial-gradient(circle at 25% 30%, rgba(184, 146, 74, 0.04) 0%, transparent 60%),
+    radial-gradient(circle at 75% 70%, rgba(11, 61, 46, 0.05) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.05 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.7;
+}
 
-  /* ============== NAV ============== */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 1.2rem 2.5rem;
-    background: rgba(248, 243, 232, 0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    transition: padding 0.3s ease;
-  }
-  nav.scrolled { padding: 0.8rem 2.5rem; }
+body > * { position: relative; z-index: 2; }
 
-  .nav-brand {
-    font-family: var(--serif-display);
-    font-size: 1.4rem;
-    font-weight: 500;
-    color: var(--emerald-deep);
-    letter-spacing: 0.02em;
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-  }
-  .nav-brand .ornament {
-    width: 28px; height: 28px;
-    color: var(--gold);
-  }
+/* ═══════════════════════════════════════════════════
+   LANGUAGE-SPECIFIC TYPOGRAPHY
+   ═══════════════════════════════════════════════════ */
+body.lang-en { font-family: var(--font-body); }
+body.lang-ur { font-family: var(--font-urdu); direction: rtl; }
+body.lang-ur h1, body.lang-ur h2, body.lang-ur h3,
+body.lang-ur .display, body.lang-ur .nav-link,
+body.lang-ur .btn, body.lang-ur p, body.lang-ur span,
+body.lang-ur li { font-family: var(--font-urdu); }
+body.lang-ur { line-height: 2.2; font-size: 18px; }
 
-  .nav-links {
-    display: flex;
-    gap: 2.2rem;
-    list-style: none;
-    align-items: center;
-  }
-  .nav-links a {
-    color: var(--ink);
-    text-decoration: none;
-    font-size: 0.92rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    font-weight: 500;
-    position: relative;
-    padding: 0.3rem 0;
-    transition: color 0.2s;
-  }
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0;
-    width: 0; height: 1px;
-    background: var(--gold);
-    transition: width 0.3s ease;
-  }
-  .nav-links a:hover { color: var(--emerald-deep); }
-  .nav-links a:hover::after { width: 100%; }
+body.lang-kn { font-family: var(--font-kannada); }
+body.lang-kn h1, body.lang-kn h2, body.lang-kn h3,
+body.lang-kn .display, body.lang-kn .nav-link,
+body.lang-kn .btn, body.lang-kn p, body.lang-kn span,
+body.lang-kn li { font-family: var(--font-kannada); }
+body.lang-kn { line-height: 1.85; }
 
-  .lang-switch {
-    display: flex;
-    gap: 0.4rem;
-    border: 1px solid var(--line);
-    border-radius: 100px;
-    padding: 0.25rem;
-    background: rgba(255,255,255,0.5);
-  }
-  .lang-btn {
-    background: none;
-    border: none;
-    padding: 0.3rem 0.8rem;
-    border-radius: 100px;
-    font-size: 0.8rem;
-    cursor: pointer;
-    color: var(--ink-muted);
-    font-family: var(--serif-body);
-    transition: all 0.2s;
-  }
-  .lang-btn.active {
-    background: var(--emerald-deep);
-    color: var(--parchment);
-  }
+/* Arabic always stays Arabic */
+.arabic, [data-keep-arabic] {
+  font-family: var(--font-arabic) !important;
+  direction: rtl;
+  unicode-bidi: embed;
+}
 
-  .nav-mobile-toggle {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--emerald-deep);
-  }
+/* ═══════════════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════════════ */
+.nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(245, 239, 224, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
 
-  /* ============== HERO ============== */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 8rem 2rem 4rem;
-    position: relative;
-    background:
-      radial-gradient(ellipse at center top, rgba(184, 146, 74, 0.12), transparent 70%),
-      linear-gradient(180deg, var(--parchment) 0%, var(--parchment-warm) 100%);
-  }
+.nav {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 18px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
 
-  /* Decorative arches in hero */
-  .hero-arch {
-    position: absolute;
-    top: 6rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 600px;
-    height: 700px;
-    opacity: 0.06;
-    pointer-events: none;
-  }
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--emerald-deep);
+}
 
-  .hero-bismillah {
-    font-family: var(--arabic);
-    font-size: clamp(2.2rem, 5vw, 3.5rem);
-    color: var(--gold);
-    direction: rtl;
-    margin-bottom: 2rem;
-    line-height: 1.4;
-    opacity: 0;
-    animation: fadeUp 1.2s 0.2s forwards;
-  }
+.nav-brand-mark {
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--brass);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
 
-  .hero-divider {
-    width: 80px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    margin: 0 auto 2rem;
-    opacity: 0;
-    animation: expandLine 1s 0.6s forwards;
-  }
+.nav-brand-mark::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 0.5px solid var(--brass-deep);
+  border-radius: 50%;
+}
 
-  .hero-name-ar {
-    font-family: var(--arabic);
-    font-size: clamp(2.5rem, 6vw, 4rem);
-    color: var(--emerald-deep);
-    direction: rtl;
-    margin-bottom: 1.5rem;
-    line-height: 1.3;
-    font-weight: 700;
-    opacity: 0;
-    animation: fadeUp 1.2s 0.8s forwards;
-  }
+.nav-brand-mark svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--brass);
+}
 
-  .hero-name-en {
-    font-family: var(--serif-display);
-    font-size: clamp(2.8rem, 6vw, 4.5rem);
-    font-weight: 400;
-    color: var(--ink);
-    letter-spacing: 0.02em;
-    line-height: 1.1;
-    margin-bottom: 1.2rem;
-    opacity: 0;
-    animation: fadeUp 1.2s 1.1s forwards;
-  }
+.nav-brand-text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
 
-  .hero-name-en em {
-    font-style: italic;
-    color: var(--emerald);
-    font-weight: 300;
-  }
+.nav-brand-sub {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
 
-  .hero-location {
-    font-family: var(--serif-body);
-    font-style: italic;
-    font-size: 1.1rem;
-    color: var(--ink-muted);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 2.5rem;
-    opacity: 0;
-    animation: fadeUp 1.2s 1.4s forwards;
-  }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
 
-  .hero-affiliation {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.5rem 1.2rem;
-    border: 1px solid var(--line);
-    border-radius: 100px;
-    font-size: 0.85rem;
-    color: var(--emerald-deep);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    background: rgba(255,255,255,0.4);
-    margin-bottom: 3rem;
-    opacity: 0;
-    animation: fadeUp 1.2s 1.7s forwards;
-  }
-  .hero-affiliation::before {
-    content: '';
-    width: 6px; height: 6px;
-    background: var(--gold);
-    border-radius: 50%;
-  }
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.25s ease;
+  font-weight: 500;
+}
 
-  .hijri-display {
-    font-family: var(--serif-display);
-    font-style: italic;
-    font-size: 1.05rem;
-    color: var(--ink-muted);
-    opacity: 0;
-    animation: fadeUp 1.2s 2s forwards;
-  }
-  .hijri-display strong {
-    color: var(--emerald-deep);
-    font-style: normal;
-    font-weight: 500;
-  }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 1px;
+  background: var(--brass);
+  transition: width 0.3s ease;
+}
 
-  .hero-scroll {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    color: var(--ink-muted);
-    font-size: 0.8rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    opacity: 0;
-    animation: fadeUp 1.2s 2.3s forwards;
-  }
-  .hero-scroll::after {
-    content: '';
-    display: block;
-    width: 1px; height: 30px;
-    background: var(--gold);
-    margin: 0.8rem auto 0;
-    animation: scrollLine 2s infinite;
-  }
+.nav-link:hover { color: var(--emerald-deep); }
+.nav-link:hover::after { width: 100%; }
 
-  /* ============== ANIMATIONS ============== */
-  @keyframes fadeUp {
-    to { opacity: 1; transform: translateY(0); }
-    from { opacity: 0; transform: translateY(20px); }
-  }
-  @keyframes expandLine {
-    to { opacity: 1; width: 80px; }
-    from { opacity: 0; width: 0; }
-  }
-  @keyframes scrollLine {
-    0%, 100% { transform: scaleY(1); opacity: 1; }
-    50% { transform: scaleY(0.4); opacity: 0.4; }
-  }
+.lang-switcher {
+  display: flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--parchment-warm);
+}
 
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 1s ease, transform 1s ease;
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.lang-btn {
+  background: none;
+  border: none;
+  padding: 7px 12px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-right: 1px solid var(--line);
+  font-weight: 500;
+}
 
-  /* ============== SECTION DEFAULTS ============== */
-  section {
-    position: relative;
-    z-index: 1;
-    padding: 6rem 2rem;
-  }
+.lang-btn:last-child { border-right: none; }
+.lang-btn:hover { background: var(--parchment-deep); }
+.lang-btn.active {
+  background: var(--emerald-deep);
+  color: var(--parchment);
+}
 
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
+.lang-btn[data-lang="ur"] { font-family: var(--font-urdu); font-size: 14px; }
+.lang-btn[data-lang="kn"] { font-family: var(--font-kannada); }
 
-  .section-eyebrow {
-    font-family: var(--serif-body);
-    font-size: 0.85rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .section-eyebrow::before,
-  .section-eyebrow::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-    max-width: 60px;
-  }
-  .section-eyebrow.left::before { display: none; }
-  .section-eyebrow.left { justify-content: flex-start; }
-  .section-eyebrow.left::after { display: none; }
+/* ═══════════════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════════════ */
+.hero {
+  padding: 80px 40px 90px;
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative;
+}
 
-  .section-title {
-    font-family: var(--serif-display);
-    font-size: clamp(2.2rem, 4vw, 3.5rem);
-    font-weight: 400;
-    color: var(--ink);
-    line-height: 1.15;
-    margin-bottom: 1.5rem;
-    letter-spacing: -0.01em;
-  }
-  .section-title em {
-    font-style: italic;
-    color: var(--emerald);
-    font-weight: 300;
-  }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 80px;
+  align-items: start;
+}
 
-  .section-lead {
-    font-family: var(--serif-display);
-    font-size: 1.35rem;
-    font-style: italic;
-    color: var(--ink-muted);
-    max-width: 700px;
-    margin: 0 auto;
-    line-height: 1.6;
-  }
+.hero-bismillah {
+  font-family: var(--font-arabic);
+  font-size: 38px;
+  color: var(--emerald-deep);
+  text-align: center;
+  margin-bottom: 50px;
+  direction: rtl;
+  font-weight: 400;
+  line-height: 1.4;
+  opacity: 0;
+  animation: fadeUp 1.2s ease 0.2s forwards;
+}
 
-  .section-center { text-align: center; }
-  .section-center .section-eyebrow { justify-content: center; }
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.4s forwards;
+}
 
-  /* ============== PRAYER TIMES ============== */
-  .prayer-section {
-    background: var(--emerald-deep);
-    color: var(--parchment);
-    padding: 5rem 2rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .prayer-section::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23B8924A' stroke-width='0.5' opacity='0.15'><path d='M60 0 L120 60 L60 120 L0 60 Z'/><circle cx='60' cy='60' r='40'/><circle cx='60' cy='60' r='20'/></g></svg>");
-    opacity: 0.4;
-  }
-  .prayer-section > * { position: relative; z-index: 1; }
+.hero-eyebrow-line {
+  height: 1px;
+  width: 60px;
+  background: var(--brass);
+}
 
-  .prayer-header {
-    text-align: center;
-    margin-bottom: 3rem;
-  }
-  .prayer-header .section-eyebrow {
-    color: var(--gold-light);
-    justify-content: center;
-  }
-  .prayer-header .section-eyebrow::before,
-  .prayer-header .section-eyebrow::after {
-    background: rgba(184, 146, 74, 0.4);
-  }
-  .prayer-header .section-title {
-    color: var(--parchment);
-  }
-  .prayer-header .section-title em {
-    color: var(--gold-light);
-  }
+.hero-eyebrow-text {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  font-weight: 500;
+}
 
-  .next-prayer {
-    text-align: center;
-    margin-bottom: 3rem;
-    padding: 1.5rem;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(184, 146, 74, 0.3);
-    border-radius: 4px;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .next-prayer-label {
-    font-size: 0.85rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold-light);
-    margin-bottom: 0.5rem;
-  }
-  .next-prayer-name {
-    font-family: var(--serif-display);
-    font-size: 2rem;
-    color: var(--parchment);
-    margin-bottom: 0.3rem;
-  }
-  .next-prayer-time {
-    font-family: var(--serif-display);
-    font-size: 1.3rem;
-    color: var(--gold-light);
-    font-style: italic;
-  }
-  .next-prayer-countdown {
-    font-size: 0.95rem;
-    color: rgba(248, 243, 232, 0.7);
-    margin-top: 0.5rem;
-  }
+.hero-arabic-name {
+  font-family: var(--font-arabic);
+  font-size: 58px;
+  color: var(--emerald-deep);
+  font-weight: 700;
+  margin-bottom: 24px;
+  direction: rtl;
+  line-height: 1.2;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.5s forwards;
+}
 
-  .prayer-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 1px;
-    background: rgba(184, 146, 74, 0.2);
-    border: 1px solid rgba(184, 146, 74, 0.2);
-  }
-  .prayer-card {
-    background: var(--emerald-deep);
-    padding: 2rem 1rem;
-    text-align: center;
-    transition: background 0.3s ease;
-    position: relative;
-  }
-  .prayer-card.current {
-    background: var(--emerald);
-  }
-  .prayer-card.current::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 50%;
-    transform: translateX(-50%);
-    width: 30px; height: 2px;
-    background: var(--gold-light);
-  }
-  .prayer-name {
-    font-family: var(--serif-display);
-    font-size: 1.3rem;
-    color: var(--parchment);
-    margin-bottom: 0.3rem;
-  }
-  .prayer-name-ar {
-    font-family: var(--arabic);
-    font-size: 1.05rem;
-    color: var(--gold-light);
-    direction: rtl;
-    margin-bottom: 1rem;
-  }
-  .prayer-time {
-    font-family: var(--serif-display);
-    font-size: 1.7rem;
-    font-weight: 500;
-    color: var(--parchment);
-    letter-spacing: 0.02em;
-  }
-  .prayer-time .ampm {
-    font-size: 0.9rem;
-    color: var(--gold-light);
-    margin-left: 0.2rem;
-    font-weight: 400;
-  }
+.hero-title {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 1.05;
+  color: var(--emerald-deep);
+  font-weight: 500;
+  margin-bottom: 24px;
+  letter-spacing: -0.5px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.6s forwards;
+}
 
-  .prayer-meta {
-    text-align: center;
-    margin-top: 2rem;
-    font-size: 0.85rem;
-    color: rgba(248, 243, 232, 0.6);
-    letter-spacing: 0.05em;
-  }
-  .prayer-meta strong {
-    color: var(--gold-light);
-    font-weight: 500;
-  }
+.hero-title em {
+  font-style: italic;
+  color: var(--brass-deep);
+  font-weight: 400;
+}
 
-  /* ============== ABOUT ============== */
-  .about {
-    padding: 8rem 2rem;
-  }
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.3fr;
-    gap: 5rem;
-    align-items: center;
-  }
-  .about-image {
-    position: relative;
-    aspect-ratio: 4/5;
-    background: linear-gradient(135deg, var(--emerald-light), var(--emerald-deep));
-    overflow: hidden;
-  }
-  .about-image::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500' preserveAspectRatio='xMidYMid slice'><g fill='none' stroke='%23B8924A' stroke-width='1.5' opacity='0.4'><path d='M200 50 L350 200 L350 400 L200 450 L50 400 L50 200 Z'/><path d='M200 100 L300 200 L300 380 L200 420 L100 380 L100 200 Z'/><circle cx='200' cy='250' r='80'/><path d='M120 250 Q200 150 280 250 Q200 350 120 250'/><path d='M200 170 L200 330 M120 250 L280 250'/></g></svg>");
-  }
-  .about-image-frame {
-    position: absolute;
-    inset: 20px;
-    border: 1px solid var(--gold);
-    pointer-events: none;
-  }
-  .about-image-arch {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 180px;
-    height: 240px;
-    color: var(--gold-light);
-  }
+.hero-location {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--ink-muted);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.7s forwards;
+}
 
-  .about-content h2 {
-    font-family: var(--serif-display);
-    font-size: clamp(2rem, 3.5vw, 3rem);
-    font-weight: 400;
-    color: var(--ink);
-    line-height: 1.2;
-    margin-bottom: 1.5rem;
-  }
-  .about-content h2 em {
-    font-style: italic;
-    color: var(--emerald);
-  }
-  .about-content p {
-    margin-bottom: 1.3rem;
-    color: var(--ink);
-    font-size: 1.05rem;
-    line-height: 1.8;
-  }
-  .about-content p:first-of-type::first-letter {
-    font-family: var(--serif-display);
-    font-size: 4rem;
-    float: left;
-    line-height: 0.9;
-    margin: 0.3rem 0.7rem 0 0;
-    color: var(--gold);
-    font-weight: 500;
-  }
+.hero-tagline {
+  font-size: 18px;
+  color: var(--ink-soft);
+  margin-bottom: 40px;
+  max-width: 480px;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.8s forwards;
+}
 
-  .about-quote {
-    margin-top: 2.5rem;
-    padding: 1.5rem 0 1.5rem 2rem;
-    border-left: 2px solid var(--gold);
-    font-family: var(--serif-display);
-    font-style: italic;
-    font-size: 1.2rem;
-    color: var(--emerald-deep);
-    line-height: 1.5;
-  }
-  .about-quote cite {
-    display: block;
-    margin-top: 0.7rem;
-    font-size: 0.9rem;
-    color: var(--ink-muted);
-    font-style: normal;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
+.hero-affiliation {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border: 1px solid var(--brass);
+  background: rgba(184, 146, 74, 0.08);
+  border-radius: 2px;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--emerald-deep);
+  opacity: 0;
+  animation: fadeUp 1s ease 0.9s forwards;
+}
 
-  /* ============== ACTIVITIES ============== */
-  .activities {
-    background: var(--parchment-warm);
-    padding: 8rem 2rem;
-    position: relative;
-  }
+.hero-affiliation::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--brass);
+  border-radius: 50%;
+}
 
-  .activities-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2.5rem;
-    margin-top: 4rem;
-  }
-  .activity {
-    padding: 2.5rem 2rem;
-    background: rgba(255,255,255,0.5);
-    border: 1px solid var(--line);
-    position: relative;
-    transition: all 0.4s ease;
-  }
-  .activity:hover {
-    background: rgba(255,255,255,0.9);
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px -20px rgba(11, 61, 46, 0.2);
-  }
-  .activity-icon {
-    width: 50px; height: 50px;
-    color: var(--gold);
-    margin-bottom: 1.5rem;
-  }
-  .activity-title {
-    font-family: var(--serif-display);
-    font-size: 1.6rem;
-    font-weight: 500;
-    color: var(--emerald-deep);
-    margin-bottom: 0.8rem;
-  }
-  .activity-desc {
-    color: var(--ink-muted);
-    font-size: 0.98rem;
-    line-height: 1.7;
-  }
-  .activity-meta {
-    margin-top: 1.5rem;
-    padding-top: 1.2rem;
-    border-top: 1px solid var(--line);
-    font-size: 0.85rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gold);
-    font-weight: 500;
-  }
+/* Hero side card — Hijri date display */
+.hero-side {
+  background: var(--emerald-deep);
+  padding: 40px 32px;
+  color: var(--parchment);
+  position: relative;
+  border-radius: 2px;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeUp 1.2s ease 1s forwards;
+}
 
-  /* ============== WINGS ============== */
-  .wings {
-    padding: 8rem 2rem;
-  }
-  .wings-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    margin-top: 4rem;
-  }
-  .wing {
-    padding: 3rem;
-    background: linear-gradient(135deg, var(--emerald-deep), var(--emerald));
-    color: var(--parchment);
-    position: relative;
-    overflow: hidden;
-  }
-  .wing::before {
-    content: '';
-    position: absolute;
-    top: -50%; right: -20%;
-    width: 400px; height: 400px;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='none' stroke='%23B8924A' stroke-width='0.8' opacity='0.4'><path d='M50 5 L75 30 L95 50 L75 70 L50 95 L25 70 L5 50 L25 30 Z'/><circle cx='50' cy='50' r='20'/></g></svg>");
-    background-size: contain;
-    opacity: 0.5;
-  }
-  .wing > * { position: relative; z-index: 1; }
+.hero-side::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(184, 146, 74, 0.4);
+  border-radius: 2px;
+  pointer-events: none;
+}
 
-  .wing-tag {
-    display: inline-block;
-    padding: 0.3rem 0.9rem;
-    border: 1px solid var(--gold-light);
-    color: var(--gold-light);
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-    border-radius: 100px;
-  }
-  .wing-name {
-    font-family: var(--serif-display);
-    font-size: 2.2rem;
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-    line-height: 1.1;
-  }
-  .wing-name em {
-    font-style: italic;
-    color: var(--gold-light);
-    font-weight: 300;
-  }
-  .wing-subtitle {
-    font-family: var(--serif-body);
-    font-style: italic;
-    color: rgba(248, 243, 232, 0.7);
-    margin-bottom: 1.5rem;
-    font-size: 1.05rem;
-  }
-  .wing-desc {
-    color: rgba(248, 243, 232, 0.85);
-    margin-bottom: 1.5rem;
-    line-height: 1.7;
-  }
-  .wing-features {
-    list-style: none;
-    margin-top: 1.5rem;
-  }
-  .wing-features li {
-    padding: 0.6rem 0;
-    border-top: 1px solid rgba(184, 146, 74, 0.2);
-    color: var(--parchment);
-    font-size: 0.95rem;
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-  }
-  .wing-features li::before {
-    content: '';
-    width: 4px; height: 4px;
-    background: var(--gold-light);
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
+.hero-side::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle at top right, rgba(184, 146, 74, 0.15), transparent 70%);
+  pointer-events: none;
+}
 
-  /* ============== VERSE OF THE DAY ============== */
-  .verse-section {
-    background: var(--midnight);
-    color: var(--parchment);
-    padding: 8rem 2rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .verse-section::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at 20% 30%, rgba(184, 146, 74, 0.15), transparent 50%),
-      radial-gradient(ellipse at 80% 70%, rgba(44, 122, 90, 0.2), transparent 50%);
-  }
-  .verse-section > * { position: relative; z-index: 1; }
+.hero-side-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
 
-  .verse-ornament {
-    width: 60px;
-    color: var(--gold);
-    margin: 0 auto 2rem;
-  }
+.hijri-date {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.2;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
 
-  .verse-arabic {
-    font-family: var(--arabic);
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    color: var(--gold-light);
-    direction: rtl;
-    line-height: 1.9;
-    margin-bottom: 2rem;
-    max-width: 900px;
-    margin-left: auto;
-    margin-right: auto;
-  }
+.hijri-year {
+  font-family: var(--font-arabic);
+  font-size: 18px;
+  color: var(--brass-bright);
+  margin-bottom: 28px;
+  direction: rtl;
+}
 
-  .verse-translation {
-    font-family: var(--serif-display);
-    font-style: italic;
-    font-size: 1.3rem;
-    color: var(--parchment);
-    max-width: 720px;
-    margin: 0 auto 1.5rem;
-    line-height: 1.7;
-  }
+.greg-divider {
+  height: 1px;
+  background: rgba(184, 146, 74, 0.3);
+  margin: 24px 0;
+}
 
-  .verse-translation-local {
-    font-size: 1.05rem;
-    color: rgba(248, 243, 232, 0.75);
-    max-width: 720px;
-    margin: 0 auto 2rem;
-    line-height: 1.7;
-  }
-  .verse-translation-local.kannada { font-family: var(--kannada); }
-  .verse-translation-local.urdu { font-family: var(--urdu); direction: rtl; font-size: 1.2rem; }
+.greg-date {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  color: rgba(245, 239, 224, 0.85);
+}
 
-  .verse-source {
-    font-size: 0.9rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-top: 2rem;
-  }
-  .verse-source::before {
-    content: '— ';
-  }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-  /* ============== EVENTS ============== */
-  .events {
-    padding: 8rem 2rem;
-  }
-  .events-list {
-    margin-top: 4rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  .event {
-    display: grid;
-    grid-template-columns: 100px 1fr auto;
-    gap: 2.5rem;
-    padding: 2rem 0;
-    border-bottom: 1px solid var(--line);
-    align-items: center;
-    transition: all 0.3s ease;
-  }
-  .event:hover {
-    padding-left: 1rem;
-  }
-  .event-date {
-    text-align: center;
-  }
-  .event-date-day {
-    font-family: var(--serif-display);
-    font-size: 2.5rem;
-    font-weight: 500;
-    color: var(--emerald-deep);
-    line-height: 1;
-  }
-  .event-date-month {
-    font-size: 0.8rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-top: 0.3rem;
-  }
-  .event-body h3 {
-    font-family: var(--serif-display);
-    font-size: 1.5rem;
-    font-weight: 500;
-    color: var(--ink);
-    margin-bottom: 0.4rem;
-  }
-  .event-body p {
-    color: var(--ink-muted);
-    font-size: 0.95rem;
-    line-height: 1.6;
-  }
-  .event-time {
-    font-family: var(--serif-display);
-    font-style: italic;
-    color: var(--emerald);
-    font-size: 1.1rem;
-    text-align: right;
-  }
-  .event-time span {
-    display: block;
-    font-size: 0.8rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    margin-top: 0.3rem;
-    font-style: normal;
-  }
+/* ═══════════════════════════════════════════════════
+   PRAYER TIMES SECTION
+   ═══════════════════════════════════════════════════ */
+.section-divider {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
 
-  /* ============== ASK QUESTIONS / GET INVOLVED ============== */
-  .involve {
-    background: var(--parchment-warm);
-    padding: 8rem 2rem;
-  }
-  .involve-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin-top: 4rem;
-  }
-  .involve-card {
-    padding: 2.5rem;
-    background: var(--parchment);
-    border: 1px solid var(--line);
-    text-align: center;
-    transition: all 0.4s ease;
-    position: relative;
-  }
-  .involve-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--gold);
-    box-shadow: 0 20px 40px -20px rgba(11, 61, 46, 0.15);
-  }
-  .involve-icon {
-    width: 48px; height: 48px;
-    color: var(--gold);
-    margin: 0 auto 1.5rem;
-  }
-  .involve-card h3 {
-    font-family: var(--serif-display);
-    font-size: 1.6rem;
-    color: var(--emerald-deep);
-    margin-bottom: 0.8rem;
-  }
-  .involve-card p {
-    color: var(--ink-muted);
-    font-size: 0.95rem;
-    margin-bottom: 1.5rem;
-    line-height: 1.7;
-  }
-  .involve-btn {
-    display: inline-block;
-    padding: 0.8rem 1.8rem;
-    background: var(--emerald-deep);
-    color: var(--parchment);
-    text-decoration: none;
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    transition: all 0.3s;
-    border: 1px solid var(--emerald-deep);
-  }
-  .involve-btn:hover {
-    background: transparent;
-    color: var(--emerald-deep);
-  }
-  .involve-btn.gold {
-    background: var(--gold);
-    border-color: var(--gold);
-  }
-  .involve-btn.gold:hover {
-    background: transparent;
-    color: var(--gold);
-  }
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+}
 
-  /* ============== VISIT ============== */
-  .visit {
-    padding: 8rem 2rem;
-  }
-  .visit-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    margin-top: 3rem;
-    align-items: stretch;
-  }
-  .visit-info {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .visit-detail {
-    margin-bottom: 2rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .visit-detail:last-child { border-bottom: none; }
-  .visit-detail-label {
-    font-size: 0.8rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 0.6rem;
-  }
-  .visit-detail-value {
-    font-family: var(--serif-display);
-    font-size: 1.3rem;
-    color: var(--ink);
-    line-height: 1.5;
-  }
-  .visit-detail-value a {
-    color: inherit;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .visit-detail-value a:hover {
-    color: var(--emerald);
-  }
+.divider-ornament {
+  color: var(--brass);
+  font-size: 14px;
+}
 
-  .visit-map {
-    aspect-ratio: 1/1;
-    background: var(--emerald-deep);
-    overflow: hidden;
-    border: 1px solid var(--line);
-  }
-  .visit-map iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    filter: sepia(20%) saturate(80%);
-  }
+.prayer-section {
+  padding: 70px 40px 90px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
 
-  /* ============== FOOTER ============== */
-  footer {
-    background: var(--midnight);
-    color: var(--parchment);
-    padding: 5rem 2rem 2rem;
-  }
-  .footer-grid {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 3rem;
-    margin-bottom: 4rem;
-  }
-  .footer-brand h3 {
-    font-family: var(--serif-display);
-    font-size: 1.6rem;
-    font-weight: 500;
-    margin-bottom: 1rem;
-    color: var(--parchment);
-  }
-  .footer-brand h3 em {
-    font-style: italic;
-    color: var(--gold-light);
-  }
-  .footer-brand p {
-    color: rgba(248, 243, 232, 0.65);
-    font-size: 0.95rem;
-    line-height: 1.7;
-    max-width: 320px;
-  }
-  .footer-col h4 {
-    font-size: 0.85rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--gold-light);
-    margin-bottom: 1.2rem;
-    font-weight: 500;
-  }
-  .footer-col ul {
-    list-style: none;
-  }
-  .footer-col ul li {
-    margin-bottom: 0.7rem;
-  }
-  .footer-col a {
-    color: rgba(248, 243, 232, 0.7);
-    text-decoration: none;
-    font-size: 0.95rem;
-    transition: color 0.2s;
-  }
-  .footer-col a:hover {
-    color: var(--gold-light);
-  }
-  .footer-bottom {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding-top: 2rem;
-    border-top: 1px solid rgba(184, 146, 74, 0.2);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    font-size: 0.85rem;
-    color: rgba(248, 243, 232, 0.5);
-  }
-  .footer-bottom a {
-    color: var(--gold-light);
-    text-decoration: none;
-  }
+.section-head {
+  margin-bottom: 50px;
+}
 
-  /* ============== RESPONSIVE ============== */
-  @media (max-width: 1024px) {
-    .prayer-grid { grid-template-columns: repeat(3, 1fr); }
-    .activities-grid { grid-template-columns: repeat(2, 1fr); }
-    .involve-grid { grid-template-columns: 1fr; }
-    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
-    .visit-grid { grid-template-columns: 1fr; }
-    .footer-grid { grid-template-columns: 1fr 1fr; }
-  }
+.section-eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
 
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.2rem; }
-    .nav-links { display: none; }
-    .nav-mobile-toggle { display: block; }
-    .lang-switch { padding: 0.2rem; }
-    .lang-btn { padding: 0.25rem 0.55rem; font-size: 0.75rem; }
+.section-title {
+  font-family: var(--font-display);
+  font-size: 48px;
+  color: var(--emerald-deep);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+}
 
-    section { padding: 4rem 1.2rem; }
-    .hero { padding: 7rem 1.2rem 3rem; }
+.section-title em {
+  font-style: italic;
+  color: var(--brass-deep);
+}
 
-    .prayer-grid { grid-template-columns: repeat(2, 1fr); }
-    .activities-grid { grid-template-columns: 1fr; }
-    .wings-grid { grid-template-columns: 1fr; }
+.next-prayer-banner {
+  background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-rich));
+  color: var(--parchment);
+  padding: 28px 36px;
+  border-radius: 2px;
+  margin-bottom: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
 
-    .event { grid-template-columns: 70px 1fr; gap: 1.2rem; }
-    .event-time { grid-column: 1 / -1; text-align: left; padding-top: 0.5rem; }
+.next-prayer-banner::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 200px;
+  height: 100%;
+  background: radial-gradient(ellipse at right, rgba(184, 146, 74, 0.2), transparent 70%);
+  pointer-events: none;
+}
 
-    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .footer-bottom { flex-direction: column; text-align: center; }
+.next-prayer-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
 
-    .about-content p:first-of-type::first-letter {
-      font-size: 3rem;
-    }
-  }
+.next-prayer-name {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+}
 
-  /* ============== UTILITY ============== */
-  .loading-skel {
-    display: inline-block;
-    width: 60px;
-    height: 1.5rem;
-    background: linear-gradient(90deg, rgba(184,146,74,0.1), rgba(184,146,74,0.3), rgba(184,146,74,0.1));
-    background-size: 200% 100%;
-    animation: shimmer 1.5s infinite;
-    border-radius: 2px;
-  }
-  @keyframes shimmer {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-  }
+.countdown {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 500;
+  text-align: right;
+  letter-spacing: 1px;
+}
+
+.countdown-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+  text-align: right;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.prayer-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--parchment-warm);
+}
+
+.prayer-card {
+  padding: 28px 16px;
+  text-align: center;
+  border-right: 1px solid var(--line);
+  background: var(--parchment-warm);
+  transition: background 0.3s ease;
+  position: relative;
+}
+
+.prayer-card:last-child { border-right: none; }
+.prayer-card:hover { background: var(--parchment-deep); }
+.prayer-card.is-next {
+  background: linear-gradient(180deg, rgba(184, 146, 74, 0.12), rgba(184, 146, 74, 0.04));
+}
+.prayer-card.is-next::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--brass);
+}
+
+.prayer-arabic {
+  font-family: var(--font-arabic);
+  font-size: 24px;
+  color: var(--emerald-deep);
+  margin-bottom: 4px;
+  direction: rtl;
+  font-weight: 700;
+}
+
+.prayer-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.prayer-time-row {
+  margin-bottom: 8px;
+}
+
+.prayer-row-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+
+.prayer-time {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--emerald-deep);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.prayer-jamaat {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--brass-deep);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.jumuah-row {
+  margin-top: 24px;
+  background: var(--emerald-deep);
+  color: var(--parchment);
+  padding: 24px 36px;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.jumuah-row::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(184, 146, 74, 0.3);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.jumuah-info {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.jumuah-arabic {
+  font-family: var(--font-arabic);
+  font-size: 32px;
+  color: var(--brass-bright);
+  font-weight: 700;
+  direction: rtl;
+}
+
+.jumuah-text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.jumuah-text-sub {
+  font-size: 12px;
+  color: rgba(245, 239, 224, 0.7);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.jumuah-time {
+  font-family: var(--font-display);
+  font-size: 30px;
+  color: var(--brass-bright);
+  font-weight: 600;
+}
+
+.prayer-meta {
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-style: italic;
+  text-align: center;
+}
+
+.prayer-error {
+  margin-top: 16px;
+  padding: 14px 20px;
+  background: rgba(180, 50, 50, 0.08);
+  border: 1px solid rgba(180, 50, 50, 0.25);
+  color: #7a2020;
+  font-size: 13px;
+  border-radius: 2px;
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════════════════
+   ABOUT SECTION
+   ═══════════════════════════════════════════════════ */
+.about-section {
+  padding: 90px 40px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--emerald-rich);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.about-image::before {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(184, 146, 74, 0.4);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.about-image-pattern {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(184, 146, 74, 0.15), transparent 50%),
+    radial-gradient(circle at 70% 80%, rgba(184, 146, 74, 0.1), transparent 50%);
+}
+
+.about-image-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about-image-mark svg {
+  width: 100px;
+  height: 100px;
+  fill: var(--brass-bright);
+  opacity: 0.9;
+}
+
+.about-image-mark .mark-text {
+  font-family: var(--font-arabic);
+  font-size: 28px;
+  color: var(--brass-bright);
+  text-align: center;
+  direction: rtl;
+}
+
+.about-content .section-eyebrow { margin-bottom: 14px; }
+
+.about-content .section-title {
+  margin-bottom: 32px;
+}
+
+.about-body p {
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  margin-bottom: 22px;
+}
+
+.about-body p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-size: 68px;
+  font-weight: 500;
+  float: left;
+  line-height: 0.85;
+  padding-right: 12px;
+  padding-top: 6px;
+  color: var(--brass-deep);
+  font-style: italic;
+}
+
+body.lang-ur .about-body p:first-of-type::first-letter,
+body.lang-kn .about-body p:first-of-type::first-letter {
+  font-size: inherit;
+  float: none;
+  padding: 0;
+  color: inherit;
+  font-style: normal;
+}
+
+/* ═══════════════════════════════════════════════════
+   ACTIVITIES SECTION
+   ═══════════════════════════════════════════════════ */
+.activities-section {
+  padding: 90px 40px;
+  max-width: 1300px;
+  margin: 0 auto;
+  background:
+    linear-gradient(to bottom, transparent, rgba(184, 146, 74, 0.04), transparent);
+}
+
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line-strong);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 50px;
+}
+
+.activity-card {
+  padding: 36px 32px;
+  background: var(--parchment);
+  transition: background 0.3s ease;
+  position: relative;
+}
+
+.activity-card:hover { background: var(--parchment-warm); }
+
+.activity-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--brass-deep);
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+
+.activity-icon {
+  margin-bottom: 20px;
+}
+
+.activity-icon svg {
+  width: 32px;
+  height: 32px;
+  stroke: var(--emerald-deep);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.activity-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--emerald-deep);
+  margin-bottom: 12px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
+}
+
+.activity-body {
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════════════════════
+   WINGS SECTION (SIO/GIO)
+   ═══════════════════════════════════════════════════ */
+.wings-section {
+  padding: 90px 40px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.wings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 50px;
+}
+
+.wing-card {
+  background: var(--emerald-deep);
+  color: var(--parchment);
+  padding: 48px 40px;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.wing-card::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(184, 146, 74, 0.35);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.wing-card::after {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(184, 146, 74, 0.18), transparent 70%);
+}
+
+.wing-card.gio { background: var(--emerald-rich); }
+
+.wing-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--brass-bright);
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--brass-bright);
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.wing-name {
+  font-family: var(--font-display);
+  font-size: 38px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.wing-full {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--brass-bright);
+  margin-bottom: 28px;
+}
+
+.wing-body {
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(245, 239, 224, 0.88);
+}
+
+/* ═══════════════════════════════════════════════════
+   VERSE OF THE DAY
+   ═══════════════════════════════════════════════════ */
+.verse-section {
+  padding: 100px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.verse-eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+.verse-arabic {
+  font-family: var(--font-arabic);
+  font-size: 36px;
+  color: var(--emerald-deep);
+  line-height: 1.8;
+  direction: rtl;
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+
+.verse-translation {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin-bottom: 24px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.verse-reference {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════════
+   EVENTS SECTION
+   ═══════════════════════════════════════════════════ */
+.events-section {
+  padding: 90px 40px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.events-list {
+  margin-top: 50px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.event-item {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 40px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+  transition: padding-left 0.3s ease;
+}
+
+.event-item:hover { padding-left: 12px; }
+
+.event-date {
+  font-family: var(--font-display);
+  color: var(--brass-deep);
+}
+
+.event-date-day {
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.event-date-month {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.event-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--emerald-deep);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.event-desc {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.event-time {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+/* ═══════════════════════════════════════════════════
+   GET INVOLVED
+   ═══════════════════════════════════════════════════ */
+.involve-section {
+  padding: 90px 40px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.involve-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 50px;
+}
+
+.involve-card {
+  padding: 40px 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--parchment-warm);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.involve-card:hover {
+  border-color: var(--brass);
+  background: var(--parchment-deep);
+  transform: translateY(-3px);
+}
+
+.involve-icon {
+  margin-bottom: 20px;
+}
+
+.involve-icon svg {
+  width: 28px;
+  height: 28px;
+  stroke: var(--brass-deep);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.involve-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--emerald-deep);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.involve-body {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.involve-cta {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════════
+   VISIT SECTION
+   ═══════════════════════════════════════════════════ */
+.visit-section {
+  padding: 90px 40px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-top: 50px;
+  align-items: start;
+}
+
+.visit-map {
+  aspect-ratio: 4 / 3;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--parchment-deep);
+}
+
+.visit-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.visit-details {
+  padding-top: 8px;
+}
+
+.visit-block {
+  margin-bottom: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.visit-block:last-child { border-bottom: none; }
+
+.visit-block-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.visit-block-value {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--emerald-deep);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.visit-block-value a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.visit-block-value a:hover { border-bottom-color: var(--brass); }
+
+/* ═══════════════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════════════ */
+.footer {
+  background: var(--emerald-deep);
+  color: var(--parchment);
+  padding: 70px 40px 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass), transparent);
+}
+
+.footer-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 50px;
+}
+
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 26px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.footer-arabic {
+  font-family: var(--font-arabic);
+  font-size: 24px;
+  color: var(--brass-bright);
+  margin-bottom: 16px;
+  direction: rtl;
+  font-weight: 700;
+}
+
+.footer-tagline {
+  font-size: 14px;
+  color: rgba(245, 239, 224, 0.7);
+  line-height: 1.7;
+  max-width: 320px;
+}
+
+.footer-col-title {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+.footer-list { list-style: none; }
+.footer-list li { margin-bottom: 10px; }
+.footer-list a {
+  font-size: 14px;
+  color: rgba(245, 239, 224, 0.8);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.footer-list a:hover { color: var(--brass-bright); }
+
+.footer-bottom {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding-top: 30px;
+  border-top: 1px solid rgba(184, 146, 74, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(245, 239, 224, 0.5);
+  letter-spacing: 0.5px;
+}
+
+.footer-dua {
+  font-family: var(--font-arabic);
+  font-size: 18px;
+  color: var(--brass-bright);
+  direction: rtl;
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-title { font-size: 48px; }
+  .hero-arabic-name { font-size: 44px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-image { max-width: 400px; }
+  .activities-grid { grid-template-columns: repeat(2, 1fr); }
+  .wings-grid { grid-template-columns: 1fr; }
+  .involve-grid { grid-template-columns: 1fr; }
+  .visit-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .prayer-grid { grid-template-columns: repeat(3, 1fr); }
+  .prayer-card { border-bottom: 1px solid var(--line); }
+  .prayer-card:nth-child(3) { border-right: none; }
+}
+
+@media (max-width: 640px) {
+  .nav { padding: 14px 20px; gap: 12px; }
+  .nav-links { display: none; }
+  .hero { padding: 50px 20px 60px; }
+  .hero-title { font-size: 38px; }
+  .hero-arabic-name { font-size: 36px; }
+  .hero-bismillah { font-size: 28px; }
+  .section-title { font-size: 34px; }
+  .prayer-section, .about-section, .activities-section, .wings-section,
+  .events-section, .involve-section, .visit-section { padding: 60px 20px; }
+  .verse-section { padding: 70px 20px; }
+  .verse-arabic { font-size: 26px; }
+  .verse-translation { font-size: 18px; }
+  .prayer-grid { grid-template-columns: repeat(2, 1fr); }
+  .prayer-card:nth-child(3) { border-right: 1px solid var(--line); }
+  .prayer-card:nth-child(2n) { border-right: none; }
+  .activities-grid { grid-template-columns: 1fr; }
+  .next-prayer-banner { flex-direction: column; gap: 16px; align-items: flex-start; }
+  .countdown, .countdown-label { text-align: left; }
+  .jumuah-row { flex-direction: column; gap: 16px; align-items: flex-start; }
+  .footer-inner { grid-template-columns: 1fr; gap: 30px; }
+  .footer-bottom { flex-direction: column; gap: 14px; text-align: center; }
+  .event-item { grid-template-columns: 80px 1fr; }
+  .event-time { grid-column: 2; }
+}
 </style>
 </head>
-<body>
 
-<!-- Navigation -->
-<nav id="nav">
-  <a href="#" class="nav-brand">
-    <svg class="ornament" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-      <path d="M12 2 L22 12 L12 22 L2 12 Z" />
-      <circle cx="12" cy="12" r="4" />
-    </svg>
-    <span>Masjid-e-Taj &amp; Hira</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#prayer">Prayer</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#activities">Activities</a></li>
-    <li><a href="#wings">Wings</a></li>
-    <li><a href="#events">Events</a></li>
-    <li><a href="#visit">Visit</a></li>
-  </ul>
-  <div class="lang-switch">
-    <button class="lang-btn active" data-lang="en">EN</button>
-    <button class="lang-btn" data-lang="ur">اردو</button>
-    <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+<body class="lang-en">
+
+<!-- ═══════════════════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════════════════ -->
+<nav class="nav-wrap">
+  <div class="nav">
+    <a href="#" class="nav-brand">
+      <div class="nav-brand-mark">
+        <svg viewBox="0 0 24 24"><path d="M12 2L8 8h8l-4-6zm-6 8v4l-2 2v6h4v-4h8v4h4v-6l-2-2v-4H6z"/></svg>
+      </div>
+      <div>
+        <div class="nav-brand-text">Masjid-e-Taj</div>
+        <div class="nav-brand-sub">Hira Islamic Centre</div>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#prayer" class="nav-link" data-i18n="nav.prayers">Prayers</a></li>
+      <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
+      <li><a href="#activities" class="nav-link" data-i18n="nav.activities">Activities</a></li>
+      <li><a href="#events" class="nav-link" data-i18n="nav.events">Events</a></li>
+      <li><a href="#visit" class="nav-link" data-i18n="nav.visit">Visit</a></li>
+    </ul>
+
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="ur">اردو</button>
+      <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+    </div>
   </div>
 </nav>
 
-<!-- Hero -->
+<!-- ═══════════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════════ -->
 <section class="hero">
-  <svg class="hero-arch" viewBox="0 0 600 700" fill="none" stroke="currentColor" stroke-width="1">
-    <path d="M300 50 Q500 50 500 280 L500 650 L100 650 L100 280 Q100 50 300 50 Z" stroke="var(--emerald-deep)" />
-    <path d="M300 100 Q450 100 450 290 L450 600 L150 600 L150 290 Q150 100 300 100 Z" stroke="var(--gold)" />
-    <circle cx="300" cy="320" r="60" stroke="var(--emerald-deep)" />
-    <circle cx="300" cy="320" r="40" stroke="var(--gold)" />
-  </svg>
+  <div class="hero-bismillah arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 
-  <div class="hero-bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
-  <div class="hero-divider"></div>
-  <div class="hero-name-ar">مسجد تاج و حِراء الإسلامي</div>
-  <h1 class="hero-name-en">Masjid-e-Taj <em>&amp;</em> Hira Islamic Centre</h1>
-  <div class="hero-location">Gadag · Karnataka · India</div>
-  <div class="hero-affiliation">Affiliated with Jamaat-e-Islami Hind</div>
-  <div class="hijri-display" id="hijriDisplay">
-    <strong id="hijriDate">—</strong> &nbsp;·&nbsp; <span id="gregDate">—</span>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-line"></span>
+        <span class="hero-eyebrow-text" data-i18n="hero.eyebrow">A Place of Worship & Learning</span>
+      </div>
+
+      <h1 class="hero-arabic-name arabic">مسجدِ تاج و حِراء</h1>
+
+      <h2 class="hero-title" data-i18n-html="hero.title">Masjid-e-Taj &<br><em>Hira Islamic Centre</em></h2>
+
+      <div class="hero-location" data-i18n="hero.location">Gadag, Karnataka</div>
+
+      <p class="hero-tagline" data-i18n="hero.tagline">A house of prayer, a centre of learning, and a community committed to service — open to all who seek closeness to Allah and the betterment of society.</p>
+
+      <div class="hero-affiliation" data-i18n="hero.affiliation">Affiliated with Jamaat-e-Islami Hind</div>
+    </div>
+
+    <aside class="hero-side">
+      <div class="hero-side-label" data-i18n="hero.today">Today</div>
+      <div class="hijri-date" id="hijri-date">—</div>
+      <div class="hijri-year arabic" id="hijri-year">—</div>
+      <div class="greg-divider"></div>
+      <div class="greg-date" id="greg-date">—</div>
+    </aside>
   </div>
-
-  <div class="hero-scroll">Scroll</div>
 </section>
 
-<!-- Prayer Times -->
+<div class="section-divider">
+  <span class="divider-line"></span>
+  <span class="divider-ornament">❋</span>
+  <span class="divider-line"></span>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PRAYER TIMES
+     ═══════════════════════════════════════════════════ -->
 <section class="prayer-section" id="prayer">
-  <div class="container">
-    <div class="prayer-header">
-      <div class="section-eyebrow">Today's Salah</div>
-      <h2 class="section-title">Prayer <em>Times</em></h2>
-    </div>
+  <div class="section-head">
+    <div class="section-eyebrow" data-i18n="prayer.eyebrow">Today's Prayer Times</div>
+    <h2 class="section-title" data-i18n-html="prayer.title">Times of <em>Salah</em></h2>
+  </div>
 
-    <div class="next-prayer" id="nextPrayer">
-      <div class="next-prayer-label">Next Prayer</div>
-      <div class="next-prayer-name" id="nextPrayerName">—</div>
-      <div class="next-prayer-time" id="nextPrayerTime">—</div>
-      <div class="next-prayer-countdown" id="nextPrayerCountdown">—</div>
+  <div class="next-prayer-banner">
+    <div>
+      <div class="next-prayer-label" data-i18n="prayer.nextLabel">Next Prayer</div>
+      <div class="next-prayer-name" id="next-prayer-name" data-i18n="prayer.loading">Loading...</div>
     </div>
-
-    <div class="prayer-grid" id="prayerGrid">
-      <div class="prayer-card"><div class="prayer-name">Fajr</div><div class="prayer-name-ar">الفجر</div><div class="prayer-time" data-prayer="Fajr"><span class="loading-skel"></span></div></div>
-      <div class="prayer-card"><div class="prayer-name">Sunrise</div><div class="prayer-name-ar">الشروق</div><div class="prayer-time" data-prayer="Sunrise"><span class="loading-skel"></span></div></div>
-      <div class="prayer-card"><div class="prayer-name">Dhuhr</div><div class="prayer-name-ar">الظهر</div><div class="prayer-time" data-prayer="Dhuhr"><span class="loading-skel"></span></div></div>
-      <div class="prayer-card"><div class="prayer-name">Asr</div><div class="prayer-name-ar">العصر</div><div class="prayer-time" data-prayer="Asr"><span class="loading-skel"></span></div></div>
-      <div class="prayer-card"><div class="prayer-name">Maghrib</div><div class="prayer-name-ar">المغرب</div><div class="prayer-time" data-prayer="Maghrib"><span class="loading-skel"></span></div></div>
-      <div class="prayer-card"><div class="prayer-name">Isha</div><div class="prayer-name-ar">العشاء</div><div class="prayer-time" data-prayer="Isha"><span class="loading-skel"></span></div></div>
-    </div>
-
-    <div class="prayer-meta">
-      Calculation method: <strong>University of Islamic Sciences, Karachi</strong> &nbsp;·&nbsp; Times for <strong>Gadag, Karnataka</strong> &nbsp;·&nbsp; Jamaat times may differ slightly
+    <div>
+      <div class="countdown-label" data-i18n="prayer.countdownLabel">Begins In</div>
+      <div class="countdown" id="countdown">—</div>
     </div>
   </div>
-</section>
 
-<!-- About -->
-<section class="about" id="about">
-  <div class="container">
-    <div class="about-grid reveal">
-      <div class="about-image">
-        <div class="about-image-frame"></div>
-        <svg class="about-image-arch" viewBox="0 0 180 240" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M90 10 Q160 10 160 80 L160 230 L20 230 L20 80 Q20 10 90 10 Z" />
-          <path d="M90 30 Q140 30 140 90 L140 210 L40 210 L40 90 Q40 30 90 30 Z" stroke-width="0.8" opacity="0.6" />
-          <circle cx="90" cy="120" r="25" />
-          <circle cx="90" cy="120" r="12" />
-        </svg>
+  <div class="prayer-grid" id="prayer-grid">
+    <div class="prayer-card" data-prayer="Fajr">
+      <div class="prayer-arabic">فجر</div>
+      <div class="prayer-name" data-i18n="prayer.fajr">Fajr</div>
+      <div class="prayer-time-row">
+        <div class="prayer-row-label" data-i18n="prayer.azaan">Azaan</div>
+        <div class="prayer-time" data-time="Fajr">—</div>
       </div>
-      <div class="about-content">
-        <div class="section-eyebrow left">About Us</div>
-        <h2>A house of worship, a <em>centre</em> of learning, a community of service.</h2>
-        <p>Masjid-e-Taj and Hira Islamic Centre serves the Muslim community of Gadag as a place of daily prayer, a hub for Islamic learning, and a centre for community welfare. As an affiliated unit of Jamaat-e-Islami Hind, we follow the tradition of bringing the message of the Qur'an into the rhythm of everyday life.</p>
-        <p>Our doors open before Fajr and remain a quiet anchor through the day. We host weekly halqas where members study the Qur'an together, organise lectures and tarbiyah programs, support local welfare initiatives, and welcome guests of all faiths who wish to learn about Islam.</p>
-        <p>The youth and women's wings of Jamaat-e-Islami Hind — the Students Islamic Organisation (SIO) and Girls Islamic Organisation (GIO) — operate actively from our premises, carrying the work of the next generation.</p>
-        <blockquote class="about-quote">
-          "The mosque is not merely a place of worship — it is the heart of Muslim civic life."
-          <cite>From the Tradition</cite>
-        </blockquote>
+      <div class="prayer-time-row">
+        <div class="prayer-row-label" data-i18n="prayer.jamaat">Jamaat</div>
+        <div class="prayer-jamaat" data-jamaat="Fajr">—</div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- Activities -->
-<section class="activities" id="activities">
-  <div class="container section-center reveal">
-    <div class="section-eyebrow">Programs &amp; Worship</div>
-    <h2 class="section-title">What <em>happens</em> here</h2>
-    <p class="section-lead">Five daily prayers, Friday Jumu'ah, weekly study circles, lectures, tarbiyah programs, and community service — the rhythm of a living masjid.</p>
-
-    <div class="activities-grid">
-      <div class="activity reveal">
-        <svg class="activity-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M24 4 L40 14 L40 34 L24 44 L8 34 L8 14 Z"/>
-          <path d="M24 16 L24 32 M16 24 L32 24"/>
-        </svg>
-        <h3 class="activity-title">Five Daily Prayers</h3>
-        <p class="activity-desc">Congregational salah for Fajr, Dhuhr, Asr, Maghrib, and Isha. Jamaat times posted weekly at the entrance and on this site.</p>
-        <div class="activity-meta">Daily · All welcome</div>
+    <div class="prayer-card" data-prayer="Sunrise">
+      <div class="prayer-arabic">شروق</div>
+      <div class="prayer-name" data-i18n="prayer.sunrise">Sunrise</div>
+      <div class="prayer-time-row">
+        <div class="prayer-row-label" data-i18n="prayer.sunriseLabel">Shuruq</div>
+        <div class="prayer-time" data-time="Sunrise">—</div>
       </div>
-
-      <div class="activity reveal">
-        <svg class="activity-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M8 12 L40 12 L40 36 L8 36 Z"/>
-          <path d="M8 18 L40 18 M24 12 L24 36"/>
-        </svg>
-        <h3 class="activity-title">Jumu'ah Prayer</h3>
-        <p class="activity-desc">Friday khutbah and prayer. Khutbah delivered in Urdu with Kannada and English summaries available for non-Urdu speakers.</p>
-        <div class="activity-meta">Every Friday · 1:30 PM</div>
+      <div class="prayer-time-row" style="visibility:hidden">
+        <div class="prayer-row-label">—</div>
+        <div class="prayer-jamaat">—</div>
       </div>
+    </div>
 
-      <div class="activity reveal">
-        <svg class="activity-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M8 10 L40 10 L40 38 L8 38 Z"/>
-          <path d="M14 18 L34 18 M14 24 L34 24 M14 30 L26 30"/>
-        </svg>
-        <h3 class="activity-title">Halqa (Study Circles)</h3>
-        <p class="activity-desc">Weekly group study of Tafhim-ul-Qur'an and selected JIH literature. Open to all who wish to deepen their understanding of Islam.</p>
-        <div class="activity-meta">Saturdays · 7:30 PM</div>
+    <div class="prayer-card" data-prayer="Dhuhr">
+      <div class="prayer-arabic">ظهر</div>
+      <div class="prayer-name" data-i18n="prayer.dhuhr">Dhuhr</div>
+      <div class="prayer-time-row">
+        <div class="prayer-row-label" data-i18n="prayer.azaan">Azaan</div>
+        <div class="prayer-time" data-time="Dhuhr">—</div>
       </div>
-
-      <div class="activity reveal">
-        <svg class="activity-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="24" cy="18" r="6"/>
-          <path d="M12 40 Q12 28 24 28 Q36 28 36 40"/>
-        </svg>
-        <h3 class="activity-title">Lectures &amp; Bayans</h3>
-        <p class="activity-desc">Monthly lectures by visiting scholars, ulema, and JIH speakers on topics of fiqh, seerah, contemporary issues, and tarbiyah.</p>
-        <div class="activity-meta">Monthly · Announced</div>
+      <div class="prayer-time-row">
+        <div class="prayer-row-label" data-i18n="prayer.jamaat">Jamaat</div>
+        <div class="prayer-jamaat" data-jamaat="Dhuhr">—</div>
       </div>
+    </div>
 
-      <div class="activity reveal">
-        <svg class="activity-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M24 6 L28 18 L40 18 L30 26 L34 38 L24 30 L14 38 L18 26 L8 18 L20 18 Z"/>
-        </svg>
-        <h3 class="activity-title">Ramadan Programs</h3>
-        <p class="activity-desc">Daily taraweeh, iftar gatherings, special tafsir sessions, and i'tikaf during the last ten nights of the holy month.</p>
-        <div class="activity-meta">Annually · Ramadan</div>
+    <div class="prayer-card" data-prayer="Asr">
+      <div class="prayer-arabic">عصر</div>
+      <div class="prayer-name" data-i18n="prayer.asr">Asr</div>
+      <div class="prayer-time-row">
+        <div class="prayer-row-label" data-i18n="prayer.azaan">Azaan</div>
+        <div class="prayer-time" data-time="Asr">—</div>
       </div>
+      <div class="prayer-time-row">
+        <div class="prayer-row-label" data-i18n="prayer.jamaat">Jamaat</div>
+        <div class="prayer-jamaat" data-jamaat="Asr">—</div>
+      </div>
+    </div>
 
-      <div class="activity reveal">
-        <svg class="activity-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M24 8 Q12 8 12 22 Q12 36 24 40 Q36 36 36 22 Q36 8 24 8 Z"/>
-          <path d="M18 22 L22 26 L30 18"/>
-        </svg>
-        <h3 class="activity-title">Community Service</h3>
-        <p class="activity-desc">Zakat collection and distribution, support for widows and orphans, medical assistance, and disaster relief efforts coordinated through JIH networks.</p>
-        <div class="activity-meta">Ongoing · Year-round</div>
+    <div class="prayer-card" data-prayer="Maghrib">
+      <div class="prayer-arabic">مغرب</div>
+      <div class="prayer-name" data-i18n="prayer.maghrib">Maghrib</div>
+      <div class="prayer-time-row">
+        <div class="prayer-row-label" data-i18n="prayer.azaan">Azaan</div>
+        <div class="prayer-time" data-time="Maghrib">—</div>
+      </div>
+      <div class="prayer-time-row">
+        <div class="prayer-row-label" data-i18n="prayer.jamaat">Jamaat</div>
+        <div class="prayer-jamaat" data-jamaat="Maghrib">—</div>
+      </div>
+    </div>
+
+    <div class="prayer-card" data-prayer="Isha">
+      <div class="prayer-arabic">عشاء</div>
+      <div class="prayer-name" data-i18n="prayer.isha">Isha</div>
+      <div class="prayer-time-row">
+        <div class="prayer-row-label" data-i18n="prayer.azaan">Azaan</div>
+        <div class="prayer-time" data-time="Isha">—</div>
+      </div>
+      <div class="prayer-time-row">
+        <div class="prayer-row-label" data-i18n="prayer.jamaat">Jamaat</div>
+        <div class="prayer-jamaat" data-jamaat="Isha">—</div>
       </div>
     </div>
   </div>
+
+  <div class="jumuah-row">
+    <div class="jumuah-info">
+      <span class="jumuah-arabic">جمعة</span>
+      <div>
+        <div class="jumuah-text" data-i18n="prayer.jumuah">Jumu'ah Prayer</div>
+        <div class="jumuah-text-sub" data-i18n="prayer.jumuahSub">Every Friday</div>
+      </div>
+    </div>
+    <div class="jumuah-time" id="jumuah-time">—</div>
+  </div>
+
+  <div class="prayer-meta" data-i18n="prayer.meta">Azaan times calculated using Hanafi school (University of Islamic Sciences, Karachi method). Jamaat times set by the masjid administration.</div>
+
+  <div class="prayer-error" id="prayer-error" style="display:none;">
+    <span data-i18n="prayer.error">Unable to load live prayer times. If you opened this file directly (file://), try opening it via a local server or hosted URL. Jamaat times above are still accurate.</span>
+  </div>
 </section>
 
-<!-- Wings -->
-<section class="wings" id="wings">
-  <div class="container section-center reveal">
-    <div class="section-eyebrow">Youth &amp; Women</div>
-    <h2 class="section-title">Our <em>Wings</em></h2>
-    <p class="section-lead">The next generation, taking up the work — students and sisters building character, scholarship, and community from this masjid.</p>
-
-    <div class="wings-grid">
-      <div class="wing reveal">
-        <span class="wing-tag">Youth Wing</span>
-        <h3 class="wing-name">Students Islamic <em>Organisation</em></h3>
-        <p class="wing-subtitle">SIO of India</p>
-        <p class="wing-desc">The youth wing builds Islamic character and intellectual depth in students and young professionals. Weekly halqas, leadership programs, career mentorship, and active engagement with social issues — all grounded in Qur'anic worldview.</p>
-        <ul class="wing-features">
-          <li>Weekly youth halqas and discussion circles</li>
-          <li>Leadership and personality development</li>
-          <li>Career guidance with Islamic values</li>
-          <li>Campus chapters and outreach</li>
-          <li>Social action and civic engagement</li>
-        </ul>
+<!-- ═══════════════════════════════════════════════════
+     ABOUT
+     ═══════════════════════════════════════════════════ -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="about-image">
+      <div class="about-image-pattern"></div>
+      <div class="about-image-mark">
+        <svg viewBox="0 0 100 100"><path d="M50 10 L60 35 L85 35 L65 50 L75 75 L50 60 L25 75 L35 50 L15 35 L40 35 Z" stroke-width="0"/></svg>
+        <div class="mark-text">حِراء</div>
       </div>
+    </div>
 
-      <div class="wing reveal">
-        <span class="wing-tag">Sisters' Wing</span>
-        <h3 class="wing-name">Girls Islamic <em>Organisation</em></h3>
-        <p class="wing-subtitle">GIO of India</p>
-        <p class="wing-desc">A space for young Muslim women to grow in faith, knowledge, and confidence. Dedicated halqas, sisterhood circles, educational programs, and a community of mentors walking alongside the next generation of believing women.</p>
-        <ul class="wing-features">
-          <li>Sisters-only weekly halqas and study</li>
-          <li>Tarbiyah and personal development</li>
-          <li>Educational and career support</li>
-          <li>Health, family, and life skills programs</li>
-          <li>Community service initiatives</li>
-        </ul>
+    <div class="about-content">
+      <div class="section-eyebrow" data-i18n="about.eyebrow">Our Story</div>
+      <h2 class="section-title" data-i18n-html="about.title">A Sanctuary of <em>Faith & Service</em></h2>
+      <div class="about-body">
+        <p data-i18n="about.p1">Masjid-e-Taj & Hira Islamic Centre stands as a beacon in Gadag — a place where the timeless practice of salah meets the active pursuit of knowledge and community service. Beyond the five daily prayers, we are committed to nurturing strong Islamic character and building bridges of understanding.</p>
+        <p data-i18n="about.p2">As an affiliate of Jamaat-e-Islami Hind, our work flows from a vision of comprehensive Islam — one that touches every aspect of life. We host regular halqa study circles, lectures by visiting scholars, and welcome people of all backgrounds who wish to learn about Islam or join us in serving the wider community.</p>
+        <p data-i18n="about.p3">From our youth wings — SIO and GIO — to our service initiatives during Ramadan and beyond, the centre is a living institution committed to faith in action.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Verse of the Day -->
+<!-- ═══════════════════════════════════════════════════
+     ACTIVITIES
+     ═══════════════════════════════════════════════════ -->
+<section class="activities-section" id="activities">
+  <div class="section-head">
+    <div class="section-eyebrow" data-i18n="activities.eyebrow">What We Do</div>
+    <h2 class="section-title" data-i18n-html="activities.title">Activities & <em>Programmes</em></h2>
+  </div>
+
+  <div class="activities-grid">
+    <div class="activity-card">
+      <div class="activity-num">— 01</div>
+      <div class="activity-icon">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 12h14M7 8l10 8M17 8L7 16"/></svg>
+      </div>
+      <h3 class="activity-title" data-i18n="activities.daily.title">Daily Prayers</h3>
+      <p class="activity-body" data-i18n="activities.daily.body">Five daily prayers in congregation, with welcoming space for both men and women. Brief reminders after select prayers.</p>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-num">— 02</div>
+      <div class="activity-icon">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3v18M5 5l14 14M19 5L5 19"/></svg>
+      </div>
+      <h3 class="activity-title" data-i18n="activities.jumuah.title">Jumu'ah Khutbah</h3>
+      <p class="activity-body" data-i18n="activities.jumuah.body">Friday sermons delivered in clear, relevant language addressing the spiritual and social concerns of our time.</p>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-num">— 03</div>
+      <div class="activity-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-linecap="round"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+      </div>
+      <h3 class="activity-title" data-i18n="activities.halqa.title">Halqa Study Circles</h3>
+      <p class="activity-body" data-i18n="activities.halqa.body">Weekly study sessions on Tafsir, Hadith, Islamic thought, and contemporary issues — open to members and guests.</p>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-num">— 04</div>
+      <div class="activity-icon">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4zM4 6l8 7 8-7"/></svg>
+      </div>
+      <h3 class="activity-title" data-i18n="activities.lectures.title">Public Lectures</h3>
+      <p class="activity-body" data-i18n="activities.lectures.body">Hosting visiting scholars and speakers on themes ranging from spirituality to social reform, history, and ethics.</p>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-num">— 05</div>
+      <div class="activity-icon">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C8 8 4 10 4 14a8 8 0 0016 0c0-4-4-6-8-12z"/></svg>
+      </div>
+      <h3 class="activity-title" data-i18n="activities.ramadan.title">Ramadan Programmes</h3>
+      <p class="activity-body" data-i18n="activities.ramadan.body">Tarawih, iftar gatherings, Qur'an khatm, i'tikaf arrangements, and community zakat & sadaqah distribution.</p>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-num">— 06</div>
+      <div class="activity-icon">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8zM21 21v-2a4 4 0 00-3-3.87M17 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <h3 class="activity-title" data-i18n="activities.service.title">Community Service</h3>
+      <p class="activity-body" data-i18n="activities.service.body">Relief work, health camps, educational support, and disaster response — translating faith into tangible service.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     WINGS
+     ═══════════════════════════════════════════════════ -->
+<section class="wings-section">
+  <div class="section-head">
+    <div class="section-eyebrow" data-i18n="wings.eyebrow">Youth & Sisters</div>
+    <h2 class="section-title" data-i18n-html="wings.title">Our <em>Wings</em></h2>
+  </div>
+
+  <div class="wings-grid">
+    <div class="wing-card">
+      <div class="wing-badge" data-i18n="wings.sio.badge">Students Wing</div>
+      <h3 class="wing-name">SIO</h3>
+      <div class="wing-full" data-i18n="wings.sio.full">Students Islamic Organisation of India</div>
+      <p class="wing-body" data-i18n="wings.sio.body">A platform for young Muslim men and students to engage with Islamic learning, leadership development, and constructive social action — building tomorrow's thinkers and servants of the ummah.</p>
+    </div>
+
+    <div class="wing-card gio">
+      <div class="wing-badge" data-i18n="wings.gio.badge">Sisters Wing</div>
+      <h3 class="wing-name">GIO</h3>
+      <div class="wing-full" data-i18n="wings.gio.full">Girls Islamic Organisation</div>
+      <p class="wing-body" data-i18n="wings.gio.body">A vibrant space for young Muslim women to grow in faith, knowledge, and confidence — fostering sisterhood, learning, and meaningful contribution to the community.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     VERSE OF THE DAY
+     ═══════════════════════════════════════════════════ -->
 <section class="verse-section">
-  <div class="container">
-    <svg class="verse-ornament" viewBox="0 0 60 30" fill="none" stroke="currentColor" stroke-width="1">
-      <path d="M0 15 L20 15 M40 15 L60 15"/>
-      <path d="M25 15 L30 8 L35 15 L30 22 Z"/>
-      <circle cx="30" cy="15" r="2"/>
-    </svg>
-    <div class="verse-arabic" id="verseArabic">وَمَا تَوْفِيقِي إِلَّا بِٱللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ</div>
-    <div class="verse-translation" id="verseEn">"And my success is not but through Allah. Upon Him I have relied, and to Him I return."</div>
-    <div class="verse-translation-local kannada" id="verseKn">"ನನ್ನ ಯಶಸ್ಸು ಅಲ್ಲಾಹನಿಂದ ಮಾತ್ರ; ಅವನ ಮೇಲೆಯೇ ನಾನು ಭರವಸೆ ಇಟ್ಟಿದ್ದೇನೆ ಮತ್ತು ಅವನೆಡೆಗೇ ನಾನು ಮರಳುತ್ತೇನೆ."</div>
-    <div class="verse-source">Surah Hud · 11:88</div>
+  <div class="verse-eyebrow" data-i18n="verse.eyebrow">Verse of the Day</div>
+  <div class="verse-arabic arabic">إِنْ أُرِيدُ إِلَّا الْإِصْلَاحَ مَا اسْتَطَعْتُ ۚ وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ</div>
+  <p class="verse-translation" data-i18n="verse.translation">"I only desire reform as much as I am able. And my success is not but through Allah. Upon Him I have relied, and to Him I return."</p>
+  <div class="verse-reference" data-i18n="verse.reference">— Surah Hud · 11:88</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     EVENTS
+     ═══════════════════════════════════════════════════ -->
+<section class="events-section" id="events">
+  <div class="section-head">
+    <div class="section-eyebrow" data-i18n="events.eyebrow">What's Coming Up</div>
+    <h2 class="section-title" data-i18n-html="events.title">Upcoming <em>Events</em></h2>
+  </div>
+
+  <!-- ╔══════ EVENTS_DATA — replace these with real events ══════╗ -->
+  <div class="events-list">
+    <div class="event-item">
+      <div class="event-date">
+        <div class="event-date-day">22</div>
+        <div class="event-date-month" data-i18n="months.may">May</div>
+      </div>
+      <div>
+        <div class="event-title" data-i18n="events.e1.title">Weekly Halqa</div>
+        <div class="event-desc" data-i18n="events.e1.desc">Tafsir study circle — open to all brothers.</div>
+      </div>
+      <div class="event-time">After Isha</div>
+    </div>
+
+    <div class="event-item">
+      <div class="event-date">
+        <div class="event-date-day">24</div>
+        <div class="event-date-month" data-i18n="months.may">May</div>
+      </div>
+      <div>
+        <div class="event-title" data-i18n="events.e2.title">Jumu'ah Khutbah</div>
+        <div class="event-desc" data-i18n="events.e2.desc">Weekly Friday sermon and congregational prayer.</div>
+      </div>
+      <div class="event-time">1:30 PM</div>
+    </div>
+
+    <div class="event-item">
+      <div class="event-date">
+        <div class="event-date-day">30</div>
+        <div class="event-date-month" data-i18n="months.may">May</div>
+      </div>
+      <div>
+        <div class="event-title" data-i18n="events.e3.title">Monthly Public Lecture</div>
+        <div class="event-desc" data-i18n="events.e3.desc">Topic and speaker to be announced — refreshments after.</div>
+      </div>
+      <div class="event-time">After Maghrib</div>
+    </div>
+  </div>
+  <!-- ╚════════════════════════════════════════════════════════════╝ -->
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     GET INVOLVED
+     ═══════════════════════════════════════════════════ -->
+<section class="involve-section">
+  <div class="section-head">
+    <div class="section-eyebrow" data-i18n="involve.eyebrow">Be Part of the Work</div>
+    <h2 class="section-title" data-i18n-html="involve.title">Get <em>Involved</em></h2>
+  </div>
+
+  <div class="involve-grid">
+    <!-- PHONE_NUMBER — replace 919999999999 with actual WhatsApp number (no + or spaces) -->
+    <a class="involve-card" href="https://wa.me/919999999999" target="_blank" rel="noopener">
+      <div class="involve-icon">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+      </div>
+      <h3 class="involve-title" data-i18n="involve.ask.title">Ask a Question</h3>
+      <p class="involve-body" data-i18n="involve.ask.body">Send us a message on WhatsApp — about Islam, the masjid's programmes, or how to get involved.</p>
+      <div class="involve-cta" data-i18n="involve.ask.cta">Message us →</div>
+    </a>
+
+    <a class="involve-card" href="#visit">
+      <div class="involve-icon">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+      </div>
+      <h3 class="involve-title" data-i18n="involve.volunteer.title">Volunteer</h3>
+      <p class="involve-body" data-i18n="involve.volunteer.body">Join our team — events, service initiatives, teaching, media, or youth programmes. Every hand counts.</p>
+      <div class="involve-cta" data-i18n="involve.volunteer.cta">Visit & speak with us →</div>
+    </a>
+
+    <a class="involve-card" href="#visit">
+      <div class="involve-icon">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </div>
+      <h3 class="involve-title" data-i18n="involve.donate.title">Donate</h3>
+      <p class="involve-body" data-i18n="involve.donate.body">Support the masjid's daily running, programmes, and service work — sadaqah jariyah for as long as the centre stands.</p>
+      <div class="involve-cta" data-i18n="involve.donate.cta">Contact us →</div>
+    </a>
   </div>
 </section>
 
-<!-- Events / Announcements -->
-<section class="events" id="events">
-  <div class="container section-center reveal">
-    <div class="section-eyebrow">Upcoming</div>
-    <h2 class="section-title">Events &amp; <em>Announcements</em></h2>
-    <p class="section-lead">Programs, lectures, halqas, and community gatherings — what's coming up at the masjid this month.</p>
-
-    <div class="events-list" style="text-align: left;">
-      <div class="event reveal">
-        <div class="event-date">
-          <div class="event-date-day">22</div>
-          <div class="event-date-month">May</div>
-        </div>
-        <div class="event-body">
-          <h3>Friday Khutbah — Patience in Trial</h3>
-          <p>Weekly Jumu'ah khutbah on the meaning of sabr in the Qur'an and its practical application in modern life.</p>
-        </div>
-        <div class="event-time">1:30 PM<span>Friday</span></div>
-      </div>
-
-      <div class="event reveal">
-        <div class="event-date">
-          <div class="event-date-day">25</div>
-          <div class="event-date-month">May</div>
-        </div>
-        <div class="event-body">
-          <h3>Weekly Halqa — Tafhim-ul-Qur'an</h3>
-          <p>Group study of Surah Al-Baqarah continues. Bring your copy of Tafhim. Open to all members and visitors.</p>
-        </div>
-        <div class="event-time">7:30 PM<span>Saturday</span></div>
-      </div>
-
-      <div class="event reveal">
-        <div class="event-date">
-          <div class="event-date-day">30</div>
-          <div class="event-date-month">May</div>
-        </div>
-        <div class="event-body">
-          <h3>SIO Youth Programme — Career &amp; Deen</h3>
-          <p>Special session for students and young professionals on building a career grounded in Islamic values. Featuring guest speakers.</p>
-        </div>
-        <div class="event-time">5:00 PM<span>Thursday</span></div>
-      </div>
-
-      <div class="event reveal">
-        <div class="event-date">
-          <div class="event-date-day">02</div>
-          <div class="event-date-month">Jun</div>
-        </div>
-        <div class="event-body">
-          <h3>GIO Sisters' Gathering</h3>
-          <p>Monthly sisters' programme — tarbiyah session followed by community sharing and refreshments.</p>
-        </div>
-        <div class="event-time">4:00 PM<span>Sunday</span></div>
-      </div>
-
-      <div class="event reveal">
-        <div class="event-date">
-          <div class="event-date-day">07</div>
-          <div class="event-date-month">Jun</div>
-        </div>
-        <div class="event-body">
-          <h3>Special Lecture — A Visiting Scholar</h3>
-          <p>Monthly bayaan by a visiting ulema. Topic and speaker to be announced. Open to brothers and sisters.</p>
-        </div>
-        <div class="event-time">8:00 PM<span>Saturday</span></div>
-      </div>
-    </div>
+<!-- ═══════════════════════════════════════════════════
+     VISIT
+     ═══════════════════════════════════════════════════ -->
+<section class="visit-section" id="visit">
+  <div class="section-head">
+    <div class="section-eyebrow" data-i18n="visit.eyebrow">Come See Us</div>
+    <h2 class="section-title" data-i18n-html="visit.title">Visit <em>The Masjid</em></h2>
   </div>
-</section>
 
-<!-- Get Involved -->
-<section class="involve">
-  <div class="container section-center reveal">
-    <div class="section-eyebrow">Participate</div>
-    <h2 class="section-title">Get <em>Involved</em></h2>
-    <p class="section-lead">Whether you want to learn, contribute, or simply ask a question — there's a place for you here.</p>
-
-    <div class="involve-grid">
-      <div class="involve-card reveal">
-        <svg class="involve-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M24 4 Q40 4 40 22 Q40 32 32 38 L32 44 L24 40 L16 44 L16 38 Q8 32 8 22 Q8 4 24 4 Z"/>
-          <path d="M18 20 Q24 24 30 20 M20 14 L20 16 M28 14 L28 16"/>
-        </svg>
-        <h3>Ask a Question</h3>
-        <p>Have a question about Islam, fiqh, or daily practice? Reach our imam or members directly via WhatsApp.</p>
-        <a href="https://wa.me/919999999999?text=Assalamu%20Alaikum%2C%20I%20have%20a%20question" class="involve-btn gold" target="_blank" rel="noopener">Message us</a>
-      </div>
-
-      <div class="involve-card reveal">
-        <svg class="involve-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M24 6 L28 18 L40 18 L30 26 L34 38 L24 30 L14 38 L18 26 L8 18 L20 18 Z"/>
-        </svg>
-        <h3>Volunteer</h3>
-        <p>Help organise programs, support community welfare, or contribute your skills. We always welcome dedicated hands.</p>
-        <a href="#visit" class="involve-btn">Contact us</a>
-      </div>
-
-      <div class="involve-card reveal">
-        <svg class="involve-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M8 16 L40 16 L40 36 L8 36 Z"/>
-          <path d="M8 22 L40 22 M16 30 L20 30"/>
-          <circle cx="32" cy="12" r="4"/>
-        </svg>
-        <h3>Donate &amp; Zakat</h3>
-        <p>Support the masjid, community welfare programs, and JIH social initiatives. Zakat and sadaqah accepted with receipts.</p>
-        <a href="#visit" class="involve-btn">Donate via UPI</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Visit -->
-<section class="visit" id="visit">
-  <div class="container reveal">
-    <div class="section-center">
-      <div class="section-eyebrow">Find Us</div>
-      <h2 class="section-title">Visit <em>the Masjid</em></h2>
+  <div class="visit-grid">
+    <div class="visit-map">
+      <!-- ╔══════ GOOGLE_MAPS_EMBED ════════════════════════════════╗
+           To get the correct map for your masjid:
+           1. Go to maps.google.com
+           2. Search: "Masjid-e-Taj Gadag" (or your exact masjid name)
+           3. Click on the masjid pin → click "Share" → "Embed a map"
+           4. Copy the iframe src URL
+           5. Replace the src below with your URL
+           ╚══════════════════════════════════════════════════════════╝ -->
+      <iframe
+        src="https://www.google.com/maps?q=Masjid-e-Taj+Gadag+Karnataka&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Masjid-e-Taj location map"
+        allowfullscreen></iframe>
     </div>
 
-    <div class="visit-grid">
-      <div class="visit-info">
-        <div class="visit-detail">
-          <div class="visit-detail-label">Address</div>
-          <div class="visit-detail-value">
-            Masjid-e-Taj &amp; Hira Islamic Centre<br/>
-            Gadag, Karnataka 582101<br/>
-            India
-          </div>
-        </div>
-
-        <div class="visit-detail">
-          <div class="visit-detail-label">Contact</div>
-          <div class="visit-detail-value">
-            <a href="tel:+919999999999">+91 99999 99999</a><br/>
-            <a href="mailto:info@masjidetaj.org">info@masjidetaj.org</a>
-          </div>
-        </div>
-
-        <div class="visit-detail">
-          <div class="visit-detail-label">WhatsApp &amp; Social</div>
-          <div class="visit-detail-value">
-            <a href="https://wa.me/919999999999" target="_blank" rel="noopener">WhatsApp Community</a><br/>
-            <a href="#" target="_blank" rel="noopener">Instagram</a> · <a href="#" target="_blank" rel="noopener">YouTube</a>
-          </div>
-        </div>
-
-        <div class="visit-detail">
-          <div class="visit-detail-label">Open For</div>
-          <div class="visit-detail-value">
-            All five daily prayers · Jumu'ah · Halqas<br/>
-            Open to brothers, sisters, and guests of all faiths
-          </div>
+    <div class="visit-details">
+      <div class="visit-block">
+        <div class="visit-block-label" data-i18n="visit.address">Address</div>
+        <!-- STREET_ADDRESS — update with actual address -->
+        <div class="visit-block-value" data-i18n="visit.addressValue">
+          Masjid-e-Taj & Hira Islamic Centre<br>
+          Gadag, Karnataka 582101<br>
+          India
         </div>
       </div>
 
-      <div class="visit-map">
-        <iframe
-          src="https://www.google.com/maps?q=Gadag,+Karnataka,+India&output=embed"
-          loading="lazy"
-          allowfullscreen></iframe>
+      <div class="visit-block">
+        <div class="visit-block-label" data-i18n="visit.phone">Phone / WhatsApp</div>
+        <div class="visit-block-value">
+          <!-- PHONE_NUMBER — update with actual number -->
+          <a href="https://wa.me/919999999999" target="_blank" rel="noopener">+91 99999 99999</a>
+        </div>
+      </div>
+
+      <div class="visit-block">
+        <div class="visit-block-label" data-i18n="visit.email">Email</div>
+        <div class="visit-block-value">
+          <!-- EMAIL_ADDRESS — update with actual email -->
+          <a href="mailto:info@masjidetaj.org">info@masjidetaj.org</a>
+        </div>
+      </div>
+
+      <div class="visit-block">
+        <div class="visit-block-label" data-i18n="visit.hours">Open</div>
+        <div class="visit-block-value" data-i18n="visit.hoursValue">For all five daily prayers and Jumu'ah</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Footer -->
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <h3>Masjid-e-Taj <em>&amp;</em> Hira</h3>
-      <p>An affiliated unit of Jamaat-e-Islami Hind serving the Muslim community of Gadag, Karnataka, with worship, learning, and community service since its founding.</p>
+<!-- ═══════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name" data-i18n-html="footer.brand">Masjid-e-Taj &<br>Hira Islamic Centre</div>
+      <div class="footer-arabic arabic">مسجدِ تاج و حِراء</div>
+      <p class="footer-tagline" data-i18n="footer.tagline">A place of prayer, learning, and service in Gadag, Karnataka — affiliated with Jamaat-e-Islami Hind.</p>
     </div>
-    <div class="footer-col">
-      <h4>Visit</h4>
-      <ul>
-        <li><a href="#prayer">Prayer Times</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#activities">Activities</a></li>
-        <li><a href="#events">Events</a></li>
-        <li><a href="#visit">Directions</a></li>
+
+    <div>
+      <div class="footer-col-title" data-i18n="footer.explore">Explore</div>
+      <ul class="footer-list">
+        <li><a href="#prayer" data-i18n="nav.prayers">Prayers</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#activities" data-i18n="nav.activities">Activities</a></li>
+        <li><a href="#events" data-i18n="nav.events">Events</a></li>
+        <li><a href="#visit" data-i18n="nav.visit">Visit</a></li>
       </ul>
     </div>
-    <div class="footer-col">
-      <h4>Wings</h4>
-      <ul>
-        <li><a href="https://sio-india.org" target="_blank" rel="noopener">SIO of India</a></li>
-        <li><a href="https://gioindia.org" target="_blank" rel="noopener">GIO of India</a></li>
+
+    <div>
+      <div class="footer-col-title" data-i18n="footer.affiliations">Affiliations</div>
+      <ul class="footer-list">
         <li><a href="https://jamaateislamihind.org" target="_blank" rel="noopener">Jamaat-e-Islami Hind</a></li>
+        <li><a href="https://sio-india.org" target="_blank" rel="noopener">SIO India</a></li>
+        <li><a href="https://gio-india.org" target="_blank" rel="noopener">GIO India</a></li>
       </ul>
     </div>
-    <div class="footer-col">
-      <h4>Connect</h4>
-      <ul>
+
+    <div>
+      <div class="footer-col-title" data-i18n="footer.contact">Contact</div>
+      <ul class="footer-list">
         <li><a href="https://wa.me/919999999999" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="mailto:info@masjidetaj.org">Email</a></li>
-        <li><a href="tel:+919999999999">Phone</a></li>
       </ul>
     </div>
   </div>
+
   <div class="footer-bottom">
-    <div>© <span id="yearNow">2026</span> Masjid-e-Taj &amp; Hira Islamic Centre, Gadag.</div>
-    <div>Built with sincere intention · <a href="#">Top of page ↑</a></div>
+    <div>© <span id="footer-year">2026</span> Masjid-e-Taj & Hira Islamic Centre, Gadag.</div>
+    <div class="footer-dua arabic">جزاكم الله خيرا</div>
   </div>
 </footer>
 
 <script>
-  // ============== NAV SCROLL ==============
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 50);
+// ════════════════════════════════════════════════════════════════
+// CONFIGURATION — EDIT THESE FOR YOUR MASJID
+// ════════════════════════════════════════════════════════════════
+
+// LOCATION_COORDS — Gadag, Karnataka coordinates
+// Update if you want more precise calculation for your exact location
+const LOCATION = {
+  lat: 15.4167,
+  lng: 75.6167,
+  city: 'Gadag',
+  country: 'India'
+};
+
+// MANUAL_JAMAAT_TIMES — your masjid's congregation times (24-hour format)
+// These OVERRIDE the calculated azaan times.
+// Update these to match your actual masjid jamaat schedule.
+// Leave empty string '' to fall back to azaan time.
+const MANUAL_JAMAAT_TIMES = {
+  Fajr:    '05:45',
+  Dhuhr:   '13:30',
+  Asr:     '17:00',
+  Maghrib: '',      // Empty = same as Maghrib azaan
+  Isha:    '20:15',
+  Jumuah:  '13:30'
+};
+
+// ════════════════════════════════════════════════════════════════
+// I18N — TRANSLATIONS
+// ════════════════════════════════════════════════════════════════
+
+const I18N = {
+  en: {
+    'nav.prayers': 'Prayers',
+    'nav.about': 'About',
+    'nav.activities': 'Activities',
+    'nav.events': 'Events',
+    'nav.visit': 'Visit',
+
+    'hero.eyebrow': 'A Place of Worship & Learning',
+    'hero.title': 'Masjid-e-Taj &<br><em>Hira Islamic Centre</em>',
+    'hero.location': 'Gadag, Karnataka',
+    'hero.tagline': 'A house of prayer, a centre of learning, and a community committed to service — open to all who seek closeness to Allah and the betterment of society.',
+    'hero.affiliation': 'Affiliated with Jamaat-e-Islami Hind',
+    'hero.today': 'Today',
+
+    'prayer.eyebrow': "Today's Prayer Times",
+    'prayer.title': 'Times of <em>Salah</em>',
+    'prayer.nextLabel': 'Next Prayer',
+    'prayer.countdownLabel': 'Begins In',
+    'prayer.loading': 'Loading...',
+    'prayer.fajr': 'Fajr',
+    'prayer.sunrise': 'Sunrise',
+    'prayer.sunriseLabel': 'Shuruq',
+    'prayer.dhuhr': 'Dhuhr',
+    'prayer.asr': 'Asr',
+    'prayer.maghrib': 'Maghrib',
+    'prayer.isha': 'Isha',
+    'prayer.jumuah': "Jumu'ah Prayer",
+    'prayer.jumuahSub': 'Every Friday',
+    'prayer.azaan': 'Azaan',
+    'prayer.jamaat': 'Jamaat',
+    'prayer.meta': 'Azaan times calculated using Hanafi school (University of Islamic Sciences, Karachi method). Jamaat times set by the masjid administration.',
+    'prayer.error': 'Unable to load live prayer times. If you opened this file directly (file://), try opening it via a hosted URL. Jamaat times above are still accurate.',
+
+    'about.eyebrow': 'Our Story',
+    'about.title': 'A Sanctuary of <em>Faith & Service</em>',
+    'about.p1': 'Masjid-e-Taj & Hira Islamic Centre stands as a beacon in Gadag — a place where the timeless practice of salah meets the active pursuit of knowledge and community service. Beyond the five daily prayers, we are committed to nurturing strong Islamic character and building bridges of understanding.',
+    'about.p2': 'As an affiliate of Jamaat-e-Islami Hind, our work flows from a vision of comprehensive Islam — one that touches every aspect of life. We host regular halqa study circles, lectures by visiting scholars, and welcome people of all backgrounds who wish to learn about Islam or join us in serving the wider community.',
+    'about.p3': 'From our youth wings — SIO and GIO — to our service initiatives during Ramadan and beyond, the centre is a living institution committed to faith in action.',
+
+    'activities.eyebrow': 'What We Do',
+    'activities.title': 'Activities & <em>Programmes</em>',
+    'activities.daily.title': 'Daily Prayers',
+    'activities.daily.body': 'Five daily prayers in congregation, with welcoming space for both men and women. Brief reminders after select prayers.',
+    'activities.jumuah.title': "Jumu'ah Khutbah",
+    'activities.jumuah.body': 'Friday sermons delivered in clear, relevant language addressing the spiritual and social concerns of our time.',
+    'activities.halqa.title': 'Halqa Study Circles',
+    'activities.halqa.body': 'Weekly study sessions on Tafsir, Hadith, Islamic thought, and contemporary issues — open to members and guests.',
+    'activities.lectures.title': 'Public Lectures',
+    'activities.lectures.body': 'Hosting visiting scholars and speakers on themes ranging from spirituality to social reform, history, and ethics.',
+    'activities.ramadan.title': 'Ramadan Programmes',
+    'activities.ramadan.body': "Tarawih, iftar gatherings, Qur'an khatm, i'tikaf arrangements, and community zakat & sadaqah distribution.",
+    'activities.service.title': 'Community Service',
+    'activities.service.body': 'Relief work, health camps, educational support, and disaster response — translating faith into tangible service.',
+
+    'wings.eyebrow': 'Youth & Sisters',
+    'wings.title': 'Our <em>Wings</em>',
+    'wings.sio.badge': 'Students Wing',
+    'wings.sio.full': 'Students Islamic Organisation of India',
+    'wings.sio.body': "A platform for young Muslim men and students to engage with Islamic learning, leadership development, and constructive social action — building tomorrow's thinkers and servants of the ummah.",
+    'wings.gio.badge': 'Sisters Wing',
+    'wings.gio.full': 'Girls Islamic Organisation',
+    'wings.gio.body': 'A vibrant space for young Muslim women to grow in faith, knowledge, and confidence — fostering sisterhood, learning, and meaningful contribution to the community.',
+
+    'verse.eyebrow': 'Verse of the Day',
+    'verse.translation': '"I only desire reform as much as I am able. And my success is not but through Allah. Upon Him I have relied, and to Him I return."',
+    'verse.reference': '— Surah Hud · 11:88',
+
+    'events.eyebrow': "What's Coming Up",
+    'events.title': 'Upcoming <em>Events</em>',
+    'events.e1.title': 'Weekly Halqa',
+    'events.e1.desc': 'Tafsir study circle — open to all brothers.',
+    'events.e2.title': "Jumu'ah Khutbah",
+    'events.e2.desc': 'Weekly Friday sermon and congregational prayer.',
+    'events.e3.title': 'Monthly Public Lecture',
+    'events.e3.desc': 'Topic and speaker to be announced — refreshments after.',
+    'months.may': 'May',
+
+    'involve.eyebrow': 'Be Part of the Work',
+    'involve.title': 'Get <em>Involved</em>',
+    'involve.ask.title': 'Ask a Question',
+    'involve.ask.body': "Send us a message on WhatsApp — about Islam, the masjid's programmes, or how to get involved.",
+    'involve.ask.cta': 'Message us →',
+    'involve.volunteer.title': 'Volunteer',
+    'involve.volunteer.body': 'Join our team — events, service initiatives, teaching, media, or youth programmes. Every hand counts.',
+    'involve.volunteer.cta': 'Visit & speak with us →',
+    'involve.donate.title': 'Donate',
+    'involve.donate.body': "Support the masjid's daily running, programmes, and service work — sadaqah jariyah for as long as the centre stands.",
+    'involve.donate.cta': 'Contact us →',
+
+    'visit.eyebrow': 'Come See Us',
+    'visit.title': 'Visit <em>The Masjid</em>',
+    'visit.address': 'Address',
+    'visit.addressValue': 'Masjid-e-Taj & Hira Islamic Centre<br>Gadag, Karnataka 582101<br>India',
+    'visit.phone': 'Phone / WhatsApp',
+    'visit.email': 'Email',
+    'visit.hours': 'Open',
+    'visit.hoursValue': 'For all five daily prayers and Jumu\'ah',
+
+    'footer.brand': 'Masjid-e-Taj &<br>Hira Islamic Centre',
+    'footer.tagline': 'A place of prayer, learning, and service in Gadag, Karnataka — affiliated with Jamaat-e-Islami Hind.',
+    'footer.explore': 'Explore',
+    'footer.affiliations': 'Affiliations',
+    'footer.contact': 'Contact'
+  },
+
+  ur: {
+    'nav.prayers': 'نمازیں',
+    'nav.about': 'تعارف',
+    'nav.activities': 'سرگرمیاں',
+    'nav.events': 'پروگرام',
+    'nav.visit': 'تشریف لائیں',
+
+    'hero.eyebrow': 'عبادت اور علم کا مرکز',
+    'hero.title': 'مسجدِ تاج اور<br><em>حِراء اسلامک سینٹر</em>',
+    'hero.location': 'گدگ، کرناٹک',
+    'hero.tagline': 'عبادت کا گھر، علم کا مرکز، اور خدمت کے لیے وقف ایک کمیونٹی — ہر اُس شخص کے لیے کھلا جو اللہ کا قرب اور معاشرے کی بہتری چاہتا ہے۔',
+    'hero.affiliation': 'جماعتِ اسلامی ہند سے وابستہ',
+    'hero.today': 'آج',
+
+    'prayer.eyebrow': 'آج کے نماز کے اوقات',
+    'prayer.title': '<em>نماز</em> کے اوقات',
+    'prayer.nextLabel': 'اگلی نماز',
+    'prayer.countdownLabel': 'باقی وقت',
+    'prayer.loading': 'لوڈ ہو رہا ہے...',
+    'prayer.fajr': 'فجر',
+    'prayer.sunrise': 'طلوع آفتاب',
+    'prayer.sunriseLabel': 'شروق',
+    'prayer.dhuhr': 'ظہر',
+    'prayer.asr': 'عصر',
+    'prayer.maghrib': 'مغرب',
+    'prayer.isha': 'عشاء',
+    'prayer.jumuah': 'نمازِ جمعہ',
+    'prayer.jumuahSub': 'ہر جمعہ',
+    'prayer.azaan': 'اذان',
+    'prayer.jamaat': 'جماعت',
+    'prayer.meta': 'اذان کے اوقات حنفی فقہ (یونیورسٹی آف اسلامک سائنسز، کراچی) کے مطابق ہیں۔ جماعت کے اوقات مسجد انتظامیہ نے مقرر کیے ہیں۔',
+    'prayer.error': 'لائیو اوقات لوڈ نہیں ہو سکے۔ جماعت کے اوقات درست ہیں۔',
+
+    'about.eyebrow': 'ہماری کہانی',
+    'about.title': 'ایمان اور <em>خدمت کا گھر</em>',
+    'about.p1': 'مسجدِ تاج اور حِراء اسلامک سینٹر گدگ میں ایک روشن مینار ہے — وہ جگہ جہاں نماز کی ابدی روایت علم اور خدمت کے ساتھ ملتی ہے۔ پانچ وقت کی نماز کے علاوہ ہم مضبوط اسلامی کردار اور باہمی فہم کے فروغ کے لیے کوشاں ہیں۔',
+    'about.p2': 'جماعتِ اسلامی ہند سے وابستہ ہونے کی حیثیت سے ہمارا کام ایک جامع اسلام کے تصور سے جنم لیتا ہے — وہ اسلام جو زندگی کے ہر گوشے کو چھوتا ہے۔ ہم حلقہ ہائے درس، علماء کے خطابات منعقد کرتے ہیں اور ہر طبقے کے لوگوں کا خیر مقدم کرتے ہیں۔',
+    'about.p3': 'ہماری نوجوان شاخیں — SIO اور GIO — سے لے کر رمضان کی خدماتی سرگرمیوں تک، یہ مرکز ایمان کے عمل کا ایک زندہ ادارہ ہے۔',
+
+    'activities.eyebrow': 'ہمارا کام',
+    'activities.title': 'سرگرمیاں اور <em>پروگرام</em>',
+    'activities.daily.title': 'پنج وقتہ نماز',
+    'activities.daily.body': 'پانچ وقت کی باجماعت نماز، مرد و خواتین دونوں کے لیے۔ منتخب نمازوں کے بعد مختصر تذکیر۔',
+    'activities.jumuah.title': 'خطبۂ جمعہ',
+    'activities.jumuah.body': 'واضح اور موقع محل کے مطابق خطبۂ جمعہ، روحانی اور سماجی موضوعات پر۔',
+    'activities.halqa.title': 'حلقہ ہائے درس',
+    'activities.halqa.body': 'تفسیر، حدیث، اسلامی فکر اور عصری مسائل پر ہفتہ وار حلقے — اراکین اور مہمانوں کے لیے کھلے۔',
+    'activities.lectures.title': 'عوامی خطابات',
+    'activities.lectures.body': 'علماء اور مقررین کے ساتھ روحانیت، سماجی اصلاح، تاریخ اور اخلاقیات پر خطابات۔',
+    'activities.ramadan.title': 'رمضان کے پروگرام',
+    'activities.ramadan.body': 'تراویح، افطار، ختمِ قرآن، اعتکاف کے انتظامات، اور زکوٰۃ و صدقہ کی تقسیم۔',
+    'activities.service.title': 'سماجی خدمت',
+    'activities.service.body': 'امدادی کام، صحت کیمپ، تعلیمی معاونت اور آفات میں مدد — ایمان کو عمل میں ڈھالنا۔',
+
+    'wings.eyebrow': 'نوجوان اور بہنیں',
+    'wings.title': 'ہماری <em>شاخیں</em>',
+    'wings.sio.badge': 'طلبہ شاخ',
+    'wings.sio.full': 'اسٹوڈنٹس اسلامک آرگنائزیشن آف انڈیا',
+    'wings.sio.body': 'مسلم نوجوانوں اور طلبہ کے لیے اسلامی تعلیم، قیادت کی تربیت اور تعمیری سماجی عمل کا پلیٹ فارم — کل کے مفکرین اور اُمت کے خادمین کی تیاری۔',
+    'wings.gio.badge': 'بہنوں کی شاخ',
+    'wings.gio.full': 'گرلز اسلامک آرگنائزیشن',
+    'wings.gio.body': 'مسلم نوجوان خواتین کے لیے ایمان، علم اور اعتماد میں نمو کا متحرک مرکز — بہناپا، تعلم اور بامقصد شراکت۔',
+
+    'verse.eyebrow': 'آج کی آیت',
+    'verse.translation': '"میں تو جہاں تک میرا بس چلے اصلاح ہی چاہتا ہوں، اور میری توفیق اللہ ہی کی مدد سے ہے، اُسی پر میں نے بھروسا کیا اور اُسی کی طرف میں رجوع کرتا ہوں۔"',
+    'verse.reference': '— سورۃ ہود · 11:88',
+
+    'events.eyebrow': 'آنے والی سرگرمیاں',
+    'events.title': 'آنے والے <em>پروگرام</em>',
+    'events.e1.title': 'ہفتہ وار حلقہ',
+    'events.e1.desc': 'تفسیر کا درس — تمام بھائیوں کے لیے کھلا۔',
+    'events.e2.title': 'خطبۂ جمعہ',
+    'events.e2.desc': 'ہفتہ وار خطبہ اور باجماعت نماز۔',
+    'events.e3.title': 'ماہانہ خطاب',
+    'events.e3.desc': 'موضوع اور مقرر بعد میں اعلان کیا جائے گا۔',
+    'months.may': 'مئی',
+
+    'involve.eyebrow': 'کام میں شریک ہوں',
+    'involve.title': '<em>شامل</em> ہوں',
+    'involve.ask.title': 'سوال پوچھیں',
+    'involve.ask.body': 'واٹس ایپ پر پیغام بھیجیں — اسلام، پروگراموں، یا شراکت کے بارے میں۔',
+    'involve.ask.cta': 'پیغام بھیجیں ←',
+    'involve.volunteer.title': 'رضاکارانہ خدمت',
+    'involve.volunteer.body': 'پروگراموں، خدماتی منصوبوں، تدریس یا میڈیا میں ہمارے ساتھ شامل ہوں۔',
+    'involve.volunteer.cta': 'ہم سے ملیں ←',
+    'involve.donate.title': 'عطیہ کریں',
+    'involve.donate.body': 'مسجد کے روزمرہ کام، پروگرام اور خدمت کے لیے تعاون — صدقہ جاریہ۔',
+    'involve.donate.cta': 'رابطہ کریں ←',
+
+    'visit.eyebrow': 'تشریف لائیے',
+    'visit.title': 'مسجد <em>کا دورہ</em>',
+    'visit.address': 'پتہ',
+    'visit.addressValue': 'مسجدِ تاج اور حِراء اسلامک سینٹر<br>گدگ، کرناٹک 582101<br>بھارت',
+    'visit.phone': 'فون / واٹس ایپ',
+    'visit.email': 'ای میل',
+    'visit.hours': 'کھلنے کے اوقات',
+    'visit.hoursValue': 'پانچوں نمازوں اور جمعہ کے لیے',
+
+    'footer.brand': 'مسجدِ تاج اور<br>حِراء اسلامک سینٹر',
+    'footer.tagline': 'گدگ، کرناٹک میں عبادت، علم اور خدمت کا گھر — جماعتِ اسلامی ہند سے وابستہ۔',
+    'footer.explore': 'دیکھیں',
+    'footer.affiliations': 'وابستگی',
+    'footer.contact': 'رابطہ'
+  },
+
+  kn: {
+    'nav.prayers': 'ನಮಾಜು',
+    'nav.about': 'ನಮ್ಮ ಬಗ್ಗೆ',
+    'nav.activities': 'ಚಟುವಟಿಕೆಗಳು',
+    'nav.events': 'ಕಾರ್ಯಕ್ರಮಗಳು',
+    'nav.visit': 'ಭೇಟಿ ನೀಡಿ',
+
+    'hero.eyebrow': 'ಪ್ರಾರ್ಥನೆ ಮತ್ತು ಕಲಿಕೆಯ ಸ್ಥಳ',
+    'hero.title': 'ಮಸ್ಜಿದ್-ಎ-ತಾಜ್ ಮತ್ತು<br><em>ಹಿರಾ ಇಸ್ಲಾಮಿಕ್ ಕೇಂದ್ರ</em>',
+    'hero.location': 'ಗದಗ, ಕರ್ನಾಟಕ',
+    'hero.tagline': 'ಪ್ರಾರ್ಥನೆಯ ಮನೆ, ಕಲಿಕೆಯ ಕೇಂದ್ರ, ಮತ್ತು ಸೇವೆಗೆ ಬದ್ಧವಾದ ಸಮುದಾಯ — ಅಲ್ಲಾಹನ ಸಾಮೀಪ್ಯ ಮತ್ತು ಸಮಾಜದ ಒಳಿತನ್ನು ಬಯಸುವ ಎಲ್ಲರಿಗೂ ತೆರೆದಿದೆ.',
+    'hero.affiliation': 'ಜಮಾಅತ್-ಎ-ಇಸ್ಲಾಮೀ ಹಿಂದ್ ಜೊತೆ ಸಂಬಂಧಿತ',
+    'hero.today': 'ಇಂದು',
+
+    'prayer.eyebrow': 'ಇಂದಿನ ನಮಾಜು ಸಮಯ',
+    'prayer.title': '<em>ಸಲಾಹ್</em> ಸಮಯಗಳು',
+    'prayer.nextLabel': 'ಮುಂದಿನ ನಮಾಜು',
+    'prayer.countdownLabel': 'ಆರಂಭಕ್ಕೆ',
+    'prayer.loading': 'ಲೋಡ್ ಆಗುತ್ತಿದೆ...',
+    'prayer.fajr': 'ಫಜ್ರ್',
+    'prayer.sunrise': 'ಸೂರ್ಯೋದಯ',
+    'prayer.sunriseLabel': 'ಶುರೂಕ್',
+    'prayer.dhuhr': 'ಜುಹ್ರ್',
+    'prayer.asr': 'ಅಸರ್',
+    'prayer.maghrib': 'ಮಗ್ರಿಬ್',
+    'prayer.isha': 'ಇಶಾ',
+    'prayer.jumuah': 'ಜುಮಾ ನಮಾಜು',
+    'prayer.jumuahSub': 'ಪ್ರತಿ ಶುಕ್ರವಾರ',
+    'prayer.azaan': 'ಅಜಾನ್',
+    'prayer.jamaat': 'ಜಮಾಅತ್',
+    'prayer.meta': 'ಅಜಾನ್ ಸಮಯಗಳು ಹನಫೀ ಮಧ್ಹಬ್ (ಯೂನಿವರ್ಸಿಟಿ ಆಫ್ ಇಸ್ಲಾಮಿಕ್ ಸೈನ್ಸಸ್, ಕರಾಚಿ) ಪ್ರಕಾರ ಲೆಕ್ಕಹಾಕಲಾಗಿದೆ. ಜಮಾಅತ್ ಸಮಯಗಳನ್ನು ಮಸ್ಜಿದ್ ಆಡಳಿತ ನಿಗದಿಪಡಿಸಿದೆ.',
+    'prayer.error': 'ಲೈವ್ ಸಮಯಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಜಮಾಅತ್ ಸಮಯಗಳು ಸರಿಯಾಗಿವೆ.',
+
+    'about.eyebrow': 'ನಮ್ಮ ಕಥೆ',
+    'about.title': 'ನಂಬಿಕೆ ಮತ್ತು <em>ಸೇವೆಯ ಆಶ್ರಯ</em>',
+    'about.p1': 'ಮಸ್ಜಿದ್-ಎ-ತಾಜ್ ಮತ್ತು ಹಿರಾ ಇಸ್ಲಾಮಿಕ್ ಕೇಂದ್ರ ಗದಗದಲ್ಲಿ ಒಂದು ಬೆಳಗುವ ದೀಪವಾಗಿದೆ — ಸಲಾಹ್‌ನ ಶಾಶ್ವತ ಆಚರಣೆ ಕಲಿಕೆ ಮತ್ತು ಸಮುದಾಯ ಸೇವೆಯೊಂದಿಗೆ ಸಂಗಮಿಸುವ ಸ್ಥಳ. ಐದು ದೈನಂದಿನ ನಮಾಜುಗಳ ಜೊತೆಗೆ, ನಾವು ಬಲವಾದ ಇಸ್ಲಾಮಿಕ್ ಚಾರಿತ್ರ್ಯ ಮತ್ತು ಪರಸ್ಪರ ತಿಳಿವಳಿಕೆಯ ಸೇತುವೆಗಳನ್ನು ಬೆಳೆಸಲು ಬದ್ಧರಾಗಿದ್ದೇವೆ.',
+    'about.p2': 'ಜಮಾಅತ್-ಎ-ಇಸ್ಲಾಮೀ ಹಿಂದ್‌ನ ಸಹಯೋಗಿಯಾಗಿ, ನಮ್ಮ ಕೆಲಸವು ಸಮಗ್ರ ಇಸ್ಲಾಮ್‌ನ ದೃಷ್ಟಿಕೋನದಿಂದ ಹರಿಯುತ್ತದೆ — ಜೀವನದ ಪ್ರತಿಯೊಂದು ಮಗ್ಗುಲನ್ನೂ ತಲುಪುವ ಇಸ್ಲಾಮ್. ನಾವು ನಿಯಮಿತ ಹಲ್ಕಾ ಅಧ್ಯಯನ ವೃತ್ತಗಳು, ಭೇಟಿ ನೀಡುವ ವಿದ್ವಾಂಸರ ಉಪನ್ಯಾಸಗಳನ್ನು ಆಯೋಜಿಸುತ್ತೇವೆ ಮತ್ತು ಎಲ್ಲ ಹಿನ್ನೆಲೆಯ ಜನರನ್ನು ಸ್ವಾಗತಿಸುತ್ತೇವೆ.',
+    'about.p3': 'ನಮ್ಮ ಯುವ ವಿಭಾಗಗಳಿಂದ — SIO ಮತ್ತು GIO — ರಮಜಾನ್ ಮತ್ತು ಮುಂದಿನ ಸೇವಾ ಕಾರ್ಯಕ್ರಮಗಳವರೆಗೆ, ಈ ಕೇಂದ್ರವು ಕ್ರಿಯಾಶೀಲ ನಂಬಿಕೆಗೆ ಬದ್ಧವಾಗಿರುವ ಒಂದು ಜೀವಂತ ಸಂಸ್ಥೆಯಾಗಿದೆ.',
+
+    'activities.eyebrow': 'ನಾವೇನು ಮಾಡುತ್ತೇವೆ',
+    'activities.title': 'ಚಟುವಟಿಕೆಗಳು ಮತ್ತು <em>ಕಾರ್ಯಕ್ರಮಗಳು</em>',
+    'activities.daily.title': 'ದೈನಂದಿನ ನಮಾಜು',
+    'activities.daily.body': 'ಐದು ಹೊತ್ತಿನ ಜಮಾಅತ್ ನಮಾಜು, ಪುರುಷರು ಮತ್ತು ಮಹಿಳೆಯರಿಬ್ಬರಿಗೂ ಸ್ವಾಗತಿಸುವ ಸ್ಥಳ.',
+    'activities.jumuah.title': 'ಜುಮಾ ಖುತ್ಬಾ',
+    'activities.jumuah.body': 'ಆಧುನಿಕ ಕಾಲದ ಆಧ್ಯಾತ್ಮಿಕ ಮತ್ತು ಸಾಮಾಜಿಕ ವಿಷಯಗಳ ಬಗ್ಗೆ ಸ್ಪಷ್ಟ ಭಾಷೆಯಲ್ಲಿ ಶುಕ್ರವಾರದ ಪ್ರವಚನಗಳು.',
+    'activities.halqa.title': 'ಹಲ್ಕಾ ಅಧ್ಯಯನ ವೃತ್ತಗಳು',
+    'activities.halqa.body': 'ತಫ್ಸೀರ್, ಹದೀಸ್, ಇಸ್ಲಾಮಿಕ್ ಚಿಂತನೆ ಮತ್ತು ಸಮಕಾಲೀನ ವಿಷಯಗಳ ಮೇಲೆ ವಾರದ ಅಧ್ಯಯನ ಸಭೆಗಳು.',
+    'activities.lectures.title': 'ಸಾರ್ವಜನಿಕ ಉಪನ್ಯಾಸಗಳು',
+    'activities.lectures.body': 'ಆಧ್ಯಾತ್ಮಿಕತೆ, ಸಾಮಾಜಿಕ ಸುಧಾರಣೆ, ಇತಿಹಾಸ ಮತ್ತು ನೈತಿಕತೆಯ ಬಗ್ಗೆ ವಿದ್ವಾಂಸರ ಉಪನ್ಯಾಸಗಳು.',
+    'activities.ramadan.title': 'ರಮಜಾನ್ ಕಾರ್ಯಕ್ರಮಗಳು',
+    'activities.ramadan.body': 'ತರಾವೀಹ್, ಇಫ್ತಾರ್, ಖುರಾನ್ ಖತ್ಮ್, ಇಅತಿಕಾಫ್ ವ್ಯವಸ್ಥೆಗಳು, ಮತ್ತು ಜಕಾತ್ ವಿತರಣೆ.',
+    'activities.service.title': 'ಸಮುದಾಯ ಸೇವೆ',
+    'activities.service.body': 'ಪರಿಹಾರ ಕಾರ್ಯ, ಆರೋಗ್ಯ ಶಿಬಿರಗಳು, ಶಿಕ್ಷಣ ಬೆಂಬಲ ಮತ್ತು ವಿಪತ್ತು ಪ್ರತಿಕ್ರಿಯೆ.',
+
+    'wings.eyebrow': 'ಯುವಕರು ಮತ್ತು ಸಹೋದರಿಯರು',
+    'wings.title': 'ನಮ್ಮ <em>ವಿಭಾಗಗಳು</em>',
+    'wings.sio.badge': 'ವಿದ್ಯಾರ್ಥಿ ವಿಭಾಗ',
+    'wings.sio.full': 'ಸ್ಟೂಡೆಂಟ್ಸ್ ಇಸ್ಲಾಮಿಕ್ ಆರ್ಗನೈಸೇಶನ್ ಆಫ್ ಇಂಡಿಯಾ',
+    'wings.sio.body': 'ಯುವ ಮುಸ್ಲಿಂ ಪುರುಷರು ಮತ್ತು ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಇಸ್ಲಾಮಿಕ್ ಕಲಿಕೆ, ನಾಯಕತ್ವ ಬೆಳವಣಿಗೆ ಮತ್ತು ಸಾಮಾಜಿಕ ಕ್ರಿಯೆಯಲ್ಲಿ ಭಾಗವಹಿಸಲು ಒಂದು ವೇದಿಕೆ.',
+    'wings.gio.badge': 'ಸಹೋದರಿಯರ ವಿಭಾಗ',
+    'wings.gio.full': 'ಗರ್ಲ್ಸ್ ಇಸ್ಲಾಮಿಕ್ ಆರ್ಗನೈಸೇಶನ್',
+    'wings.gio.body': 'ಯುವ ಮುಸ್ಲಿಂ ಮಹಿಳೆಯರಿಗೆ ನಂಬಿಕೆ, ಜ್ಞಾನ ಮತ್ತು ಆತ್ಮವಿಶ್ವಾಸದಲ್ಲಿ ಬೆಳೆಯಲು ಒಂದು ಶ್ರೀಮಂತ ಸ್ಥಳ.',
+
+    'verse.eyebrow': 'ಇಂದಿನ ಆಯತ್',
+    'verse.translation': '"ನನಗೆ ಸಾಧ್ಯವಾದಷ್ಟು ಮಾತ್ರ ಸುಧಾರಣೆಯನ್ನು ನಾನು ಬಯಸುತ್ತೇನೆ. ನನ್ನ ಯಶಸ್ಸು ಅಲ್ಲಾಹನಿಂದ ಮಾತ್ರ. ಅವನ ಮೇಲೆಯೇ ನಾನು ಭರವಸೆ ಇಟ್ಟಿದ್ದೇನೆ, ಮತ್ತು ಅವನ ಕಡೆಗೇ ನಾನು ತಿರುಗುತ್ತೇನೆ."',
+    'verse.reference': '— ಸೂರಾ ಹೂದ್ · 11:88',
+
+    'events.eyebrow': 'ಮುಂಬರಲಿರುವುದು',
+    'events.title': 'ಮುಂಬರುವ <em>ಕಾರ್ಯಕ್ರಮಗಳು</em>',
+    'events.e1.title': 'ವಾರದ ಹಲ್ಕಾ',
+    'events.e1.desc': 'ತಫ್ಸೀರ್ ಅಧ್ಯಯನ ವೃತ್ತ — ಎಲ್ಲ ಸಹೋದರರಿಗೆ ತೆರೆದಿದೆ.',
+    'events.e2.title': 'ಜುಮಾ ಖುತ್ಬಾ',
+    'events.e2.desc': 'ವಾರದ ಶುಕ್ರವಾರ ಪ್ರವಚನ ಮತ್ತು ಜಮಾಅತ್ ನಮಾಜು.',
+    'events.e3.title': 'ಮಾಸಿಕ ಉಪನ್ಯಾಸ',
+    'events.e3.desc': 'ವಿಷಯ ಮತ್ತು ಭಾಷಣಕಾರ ಶೀಘ್ರದಲ್ಲೇ ಪ್ರಕಟಿಸಲಾಗುವುದು.',
+    'months.may': 'ಮೇ',
+
+    'involve.eyebrow': 'ಕೆಲಸದಲ್ಲಿ ಭಾಗಿಯಾಗಿ',
+    'involve.title': '<em>ಸೇರಿಕೊಳ್ಳಿ</em>',
+    'involve.ask.title': 'ಪ್ರಶ್ನೆ ಕೇಳಿ',
+    'involve.ask.body': 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಸಂದೇಶ ಕಳುಹಿಸಿ — ಇಸ್ಲಾಮ್, ಕಾರ್ಯಕ್ರಮಗಳು ಅಥವಾ ಭಾಗವಹಿಸುವಿಕೆಯ ಬಗ್ಗೆ.',
+    'involve.ask.cta': 'ಸಂದೇಶ ಕಳುಹಿಸಿ →',
+    'involve.volunteer.title': 'ಸ್ವಯಂಸೇವಕ',
+    'involve.volunteer.body': 'ಕಾರ್ಯಕ್ರಮಗಳು, ಸೇವಾ ಯೋಜನೆಗಳು, ಬೋಧನೆ, ಮಾಧ್ಯಮ ಅಥವಾ ಯುವ ಕಾರ್ಯಕ್ರಮಗಳಲ್ಲಿ ನಮ್ಮೊಂದಿಗೆ ಸೇರಿ.',
+    'involve.volunteer.cta': 'ಭೇಟಿ ನೀಡಿ ಮಾತನಾಡಿ →',
+    'involve.donate.title': 'ದಾನ ಮಾಡಿ',
+    'involve.donate.body': 'ಮಸ್ಜಿದ್‌ನ ದೈನಂದಿನ ಕಾರ್ಯಾಚರಣೆ ಮತ್ತು ಸೇವಾ ಕಾರ್ಯಗಳಿಗೆ ಬೆಂಬಲ ನೀಡಿ — ಸದಕಾ ಜಾರಿಯಾ.',
+    'involve.donate.cta': 'ಸಂಪರ್ಕಿಸಿ →',
+
+    'visit.eyebrow': 'ನಮ್ಮನ್ನು ಭೇಟಿಯಾಗಿ',
+    'visit.title': 'ಮಸ್ಜಿದ್‌ಗೆ <em>ಭೇಟಿ ನೀಡಿ</em>',
+    'visit.address': 'ವಿಳಾಸ',
+    'visit.addressValue': 'ಮಸ್ಜಿದ್-ಎ-ತಾಜ್ ಮತ್ತು ಹಿರಾ ಇಸ್ಲಾಮಿಕ್ ಕೇಂದ್ರ<br>ಗದಗ, ಕರ್ನಾಟಕ 582101<br>ಭಾರತ',
+    'visit.phone': 'ಫೋನ್ / ವಾಟ್ಸಾಪ್',
+    'visit.email': 'ಇಮೇಲ್',
+    'visit.hours': 'ತೆರೆದಿರುವುದು',
+    'visit.hoursValue': 'ಎಲ್ಲ ಐದು ದೈನಂದಿನ ನಮಾಜು ಮತ್ತು ಜುಮಾಗಾಗಿ',
+
+    'footer.brand': 'ಮಸ್ಜಿದ್-ಎ-ತಾಜ್ ಮತ್ತು<br>ಹಿರಾ ಇಸ್ಲಾಮಿಕ್ ಕೇಂದ್ರ',
+    'footer.tagline': 'ಗದಗ, ಕರ್ನಾಟಕದಲ್ಲಿ ಪ್ರಾರ್ಥನೆ, ಕಲಿಕೆ ಮತ್ತು ಸೇವೆಯ ಸ್ಥಳ — ಜಮಾಅತ್-ಎ-ಇಸ್ಲಾಮೀ ಹಿಂದ್ ಜೊತೆ ಸಂಬಂಧಿತ.',
+    'footer.explore': 'ಅನ್ವೇಷಿಸಿ',
+    'footer.affiliations': 'ಸಂಬಂಧಗಳು',
+    'footer.contact': 'ಸಂಪರ್ಕ'
+  }
+};
+
+// ════════════════════════════════════════════════════════════════
+// LANGUAGE SWITCHING
+// ════════════════════════════════════════════════════════════════
+
+function setLanguage(lang) {
+  const body = document.body;
+  const html = document.documentElement;
+
+  // Toggle classes
+  body.classList.remove('lang-en', 'lang-ur', 'lang-kn');
+  body.classList.add('lang-' + lang);
+
+  // Direction
+  if (lang === 'ur') {
+    html.setAttribute('dir', 'rtl');
+    html.setAttribute('lang', 'ur');
+  } else if (lang === 'kn') {
+    html.setAttribute('dir', 'ltr');
+    html.setAttribute('lang', 'kn');
+  } else {
+    html.setAttribute('dir', 'ltr');
+    html.setAttribute('lang', 'en');
+  }
+
+  // Update all translatable text
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = I18N[lang][key];
+    if (val !== undefined) el.textContent = val;
   });
 
-  // ============== REVEAL ON SCROLL ==============
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  // Update HTML-containing translations
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-i18n-html');
+    const val = I18N[lang][key];
+    if (val !== undefined) el.innerHTML = val;
+  });
 
-  // ============== YEAR ==============
-  document.getElementById('yearNow').textContent = new Date().getFullYear();
+  // Active button state
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+  });
 
-  // ============== PRAYER TIMES ==============
-  const PRAYERS = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+  // Save preference
+  try { localStorage.setItem('masjid-lang', lang); } catch(e) {}
+}
 
-  function formatTime(time24) {
-    if (!time24) return '—';
-    // time24 comes like "05:12" or "05:12 (IST)"
-    const clean = time24.split(' ')[0];
-    const [h, m] = clean.split(':').map(Number);
-    const ampm = h >= 12 ? 'PM' : 'AM';
-    const h12 = h % 12 || 12;
-    return `${h12}:${String(m).padStart(2,'0')}<span class="ampm">${ampm}</span>`;
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
+});
+
+// Restore saved language
+try {
+  const saved = localStorage.getItem('masjid-lang');
+  if (saved && I18N[saved]) setLanguage(saved);
+} catch(e) {}
+
+// ════════════════════════════════════════════════════════════════
+// DATES
+// ════════════════════════════════════════════════════════════════
+
+function updateDates() {
+  const now = new Date();
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+  document.getElementById('greg-date').textContent =
+    `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+  document.getElementById('footer-year').textContent = now.getFullYear();
+}
+
+// ════════════════════════════════════════════════════════════════
+// PRAYER TIMES (Aladhan API)
+// ════════════════════════════════════════════════════════════════
+// method=1: University of Islamic Sciences, Karachi (Hanafi-aligned, India)
+// school=1: Hanafi (for Asr — shadow length 2x)
+// ════════════════════════════════════════════════════════════════
+
+let prayerTimings = null;
+
+async function fetchPrayerTimes() {
+  const now = new Date();
+  const dateStr = `${String(now.getDate()).padStart(2,'0')}-${String(now.getMonth()+1).padStart(2,'0')}-${now.getFullYear()}`;
+  const url = `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${LOCATION.lat}&longitude=${LOCATION.lng}&method=1&school=1`;
+
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const t = data.data.timings;
+    const hijri = data.data.date.hijri;
+
+    prayerTimings = {
+      Fajr: t.Fajr,
+      Sunrise: t.Sunrise,
+      Dhuhr: t.Dhuhr,
+      Asr: t.Asr,
+      Maghrib: t.Maghrib,
+      Isha: t.Isha
+    };
+
+    // Update Hijri date
+    const hijriMonths = ['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Awwal','Jumada al-Thani','Rajab','Sha\'ban','Ramadan','Shawwal','Dhu al-Qi\'dah','Dhu al-Hijjah'];
+    document.getElementById('hijri-date').textContent =
+      `${hijri.day} ${hijriMonths[parseInt(hijri.month.number)-1]}`;
+    document.getElementById('hijri-year').textContent = `${hijri.year} هـ`;
+
+    renderPrayerTimes();
+    updateNextPrayer();
+    document.getElementById('prayer-error').style.display = 'none';
+  } catch (err) {
+    console.error('Prayer time fetch failed:', err);
+    document.getElementById('prayer-error').style.display = 'block';
+    // Still render jamaat times even if API fails
+    renderJamaatOnly();
   }
+}
 
-  function parseTime(time24) {
-    if (!time24) return null;
-    const clean = time24.split(' ')[0];
-    const [h, m] = clean.split(':').map(Number);
-    const d = new Date();
+function format12(time24) {
+  if (!time24 || time24 === '—') return '—';
+  const [h, m] = time24.split(':').map(Number);
+  const period = h >= 12 ? 'PM' : 'AM';
+  const h12 = ((h + 11) % 12) + 1;
+  return `${h12}:${String(m).padStart(2,'0')} ${period}`;
+}
+
+function renderPrayerTimes() {
+  if (!prayerTimings) return;
+
+  // Set azaan times
+  Object.keys(prayerTimings).forEach(prayer => {
+    const el = document.querySelector(`[data-time="${prayer}"]`);
+    if (el) el.textContent = format12(prayerTimings[prayer]);
+  });
+
+  // Set jamaat times (manual override, or fallback to azaan)
+  const jamaatPrayers = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+  jamaatPrayers.forEach(prayer => {
+    const el = document.querySelector(`[data-jamaat="${prayer}"]`);
+    if (!el) return;
+    const manual = MANUAL_JAMAAT_TIMES[prayer];
+    if (manual && manual.trim() !== '') {
+      el.textContent = format12(manual);
+    } else if (prayerTimings[prayer]) {
+      el.textContent = format12(prayerTimings[prayer]);
+    }
+  });
+
+  // Jumuah
+  const jumuahEl = document.getElementById('jumuah-time');
+  if (jumuahEl) jumuahEl.textContent = format12(MANUAL_JAMAAT_TIMES.Jumuah || '13:30');
+}
+
+function renderJamaatOnly() {
+  const jamaatPrayers = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+  jamaatPrayers.forEach(prayer => {
+    const el = document.querySelector(`[data-jamaat="${prayer}"]`);
+    if (!el) return;
+    const manual = MANUAL_JAMAAT_TIMES[prayer];
+    if (manual && manual.trim() !== '') {
+      el.textContent = format12(manual);
+    }
+  });
+  const jumuahEl = document.getElementById('jumuah-time');
+  if (jumuahEl) jumuahEl.textContent = format12(MANUAL_JAMAAT_TIMES.Jumuah || '13:30');
+}
+
+function updateNextPrayer() {
+  if (!prayerTimings) return;
+
+  const now = new Date();
+  const order = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+  let nextPrayer = null;
+  let nextDate = null;
+
+  for (const p of order) {
+    const [h, m] = prayerTimings[p].split(':').map(Number);
+    const d = new Date(now);
     d.setHours(h, m, 0, 0);
-    return d;
+    if (d > now) {
+      nextPrayer = p;
+      nextDate = d;
+      break;
+    }
   }
 
-  function getNextPrayer(timings) {
-    const now = new Date();
-    const prayerList = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-    for (const p of prayerList) {
-      const t = parseTime(timings[p]);
-      if (t && t > now) return { name: p, time: t, timeStr: timings[p] };
-    }
-    // After Isha, next is tomorrow's Fajr
-    const fajr = parseTime(timings.Fajr);
-    if (fajr) {
-      fajr.setDate(fajr.getDate() + 1);
-      return { name: 'Fajr', time: fajr, timeStr: timings.Fajr, tomorrow: true };
-    }
-    return null;
+  // If past Isha, next is tomorrow's Fajr
+  if (!nextPrayer) {
+    const [h, m] = prayerTimings.Fajr.split(':').map(Number);
+    nextDate = new Date(now);
+    nextDate.setDate(nextDate.getDate() + 1);
+    nextDate.setHours(h, m, 0, 0);
+    nextPrayer = 'Fajr';
   }
 
-  function updateCountdown(next) {
-    if (!next) return;
-    const now = new Date();
-    const diff = next.time - now;
-    if (diff <= 0) {
-      loadPrayerTimes(); // refresh
-      return;
-    }
+  // Highlight active card
+  document.querySelectorAll('.prayer-card').forEach(card => {
+    card.classList.toggle('is-next', card.getAttribute('data-prayer') === nextPrayer);
+  });
+
+  // Set next prayer name in current language
+  const currentLang = document.body.classList.contains('lang-ur') ? 'ur'
+                   : document.body.classList.contains('lang-kn') ? 'kn'
+                   : 'en';
+  const nameKey = `prayer.${nextPrayer.toLowerCase()}`;
+  document.getElementById('next-prayer-name').textContent = I18N[currentLang][nameKey] || nextPrayer;
+
+  // Countdown
+  const diff = nextDate - now;
+  if (diff > 0) {
     const hours = Math.floor(diff / 3600000);
     const minutes = Math.floor((diff % 3600000) / 60000);
     const seconds = Math.floor((diff % 60000) / 1000);
-    document.getElementById('nextPrayerCountdown').textContent =
-      `In ${hours}h ${minutes}m ${seconds}s${next.tomorrow ? ' (tomorrow)' : ''}`;
+    document.getElementById('countdown').textContent =
+      `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
   }
+}
 
-  let countdownInterval = null;
+// ════════════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════════════
 
-  async function loadPrayerTimes() {
-    try {
-      // Aladhan API - free, no key needed. Method 1 = Karachi (South Asia)
-      // Using exact coordinates for Gadag, Karnataka (more reliable than city name)
-      const today = new Date();
-      const dd = String(today.getDate()).padStart(2, '0');
-      const mm = String(today.getMonth() + 1).padStart(2, '0');
-      const yyyy = today.getFullYear();
-      const dateStr = `${dd}-${mm}-${yyyy}`;
-      const GADAG_LAT = 15.4167;
-      const GADAG_LNG = 75.6167;
-      const apiUrl = `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${GADAG_LAT}&longitude=${GADAG_LNG}&method=1`;
-
-      const res = await fetch(apiUrl);
-      if (!res.ok) throw new Error('API returned ' + res.status);
-      const data = await res.json();
-      if (data.code !== 200 || !data.data) throw new Error('Invalid API response');
-      const timings = data.data.timings;
-      const hijri = data.data.date.hijri;
-      const greg = data.data.date.gregorian;
-
-      // Update prayer cards
-      PRAYERS.forEach(p => {
-        const el = document.querySelector(`[data-prayer="${p}"]`);
-        if (el) el.innerHTML = formatTime(timings[p]);
-      });
-
-      // Update Hijri / Gregorian
-      const hijriStr = `${hijri.day} ${hijri.month.en} ${hijri.year} AH`;
-      const gregStr = `${greg.weekday.en}, ${greg.day} ${greg.month.en} ${greg.year}`;
-      document.getElementById('hijriDate').textContent = hijriStr;
-      document.getElementById('gregDate').textContent = gregStr;
-
-      // Mark current prayer
-      const next = getNextPrayer(timings);
-      if (next) {
-        const prayerList = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-        const nextIdx = prayerList.indexOf(next.name);
-        const currentIdx = next.tomorrow ? 4 : (nextIdx === 0 ? -1 : nextIdx - 1);
-
-        document.querySelectorAll('.prayer-card').forEach((c, i) => {
-          c.classList.remove('current');
-        });
-
-        document.getElementById('nextPrayerName').textContent = next.name;
-        document.getElementById('nextPrayerTime').innerHTML = formatTime(next.timeStr);
-
-        if (countdownInterval) clearInterval(countdownInterval);
-        updateCountdown(next);
-        countdownInterval = setInterval(() => updateCountdown(next), 1000);
-      }
-    } catch (err) {
-      console.error('Prayer times failed:', err);
-      // Fallback static times (approximate for Gadag)
-      const fallback = {
-        Fajr: '05:15', Sunrise: '06:30', Dhuhr: '12:30',
-        Asr: '15:45', Maghrib: '18:30', Isha: '19:45'
-      };
-      PRAYERS.forEach(p => {
-        const el = document.querySelector(`[data-prayer="${p}"]`);
-        if (el) el.innerHTML = formatTime(fallback[p]);
-      });
-      document.getElementById('hijriDate').textContent = 'Hijri date unavailable';
-      document.getElementById('gregDate').textContent = new Date().toDateString();
-
-      // Show error notice in the prayer-meta line
-      const metaEl = document.querySelector('.prayer-meta');
-      if (metaEl) {
-        metaEl.innerHTML = '<strong style="color:#D4B068">Showing approximate fallback times.</strong> Live times need internet + hosted page (file:// blocks API calls in most browsers). ' + metaEl.innerHTML;
-      }
-
-      // Still compute next prayer from fallback so the countdown works
-      const next = getNextPrayer(fallback);
-      if (next) {
-        document.getElementById('nextPrayerName').textContent = next.name;
-        document.getElementById('nextPrayerTime').innerHTML = formatTime(next.timeStr);
-        if (countdownInterval) clearInterval(countdownInterval);
-        updateCountdown(next);
-        countdownInterval = setInterval(() => updateCountdown(next), 1000);
-      }
-    }
-  }
-
-  loadPrayerTimes();
-
-  // ============== LANGUAGE SWITCH ==============
-  const translations = {
-    en: {
-      verseTranslation: '"And my success is not but through Allah. Upon Him I have relied, and to Him I return."',
-      verseLocalShow: 'kn'
-    },
-    ur: {
-      verseLocal: 'اور میری توفیق اللہ ہی کی طرف سے ہے۔ اسی پر میں نے بھروسہ کیا اور اسی کی طرف میں رجوع کرتا ہوں۔',
-      verseLocalShow: 'ur'
-    },
-    kn: {
-      verseLocal: '"ನನ್ನ ಯಶಸ್ಸು ಅಲ್ಲಾಹನಿಂದ ಮಾತ್ರ; ಅವನ ಮೇಲೆಯೇ ನಾನು ಭರವಸೆ ಇಟ್ಟಿದ್ದೇನೆ ಮತ್ತು ಅವನೆಡೆಗೇ ನಾನು ಮರಳುತ್ತೇನೆ."',
-      verseLocalShow: 'kn'
-    }
-  };
-
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const lang = btn.dataset.lang;
-
-      // Toggle verse translation visibility
-      const verseLocal = document.getElementById('verseKn');
-      if (lang === 'ur') {
-        verseLocal.className = 'verse-translation-local urdu';
-        verseLocal.textContent = translations.ur.verseLocal;
-      } else if (lang === 'kn') {
-        verseLocal.className = 'verse-translation-local kannada';
-        verseLocal.textContent = translations.kn.verseLocal;
-      } else {
-        verseLocal.className = 'verse-translation-local kannada';
-        verseLocal.textContent = translations.kn.verseLocal;
-      }
-    });
-  });
+updateDates();
+fetchPrayerTimes();
+setInterval(updateNextPrayer, 1000);
+setInterval(updateDates, 60000);
+// Re-fetch prayer times every hour to keep them fresh
+setInterval(fetchPrayerTimes, 3600000);
 </script>
-
 </body>
 </html>
